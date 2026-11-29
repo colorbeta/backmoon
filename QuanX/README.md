@@ -10,6 +10,7 @@ See [cross-client recommended settings](../RECOMMENDED_SETTINGS.md) for default 
 - Regional latency checks run every 600 seconds. ForeignFly defaults to Auto_SG; Auto_JP and Auto_US are manual alternatives, not an automatic cross-region priority chain.
 - Remote resource order is Forbid, LAN, advertising, Special, then dedicated services and broad fallback. An adblock match wins over Special; native local exceptions retain their own platform precedence.
 - GitHub, including Copilot, uses LocalFly. Google and overseas AI use ForeignFly; mainland AI uses DIRECT.
+- LocalFly-AUTO benchmarks TW/HK/JP/SG/US nodes every 600 seconds with 80 ms tolerance. ForeignFly retains its manual regional selector, defaulting to Auto_SG; it does not implement the ordered ForeignFly-AUTO fallback used by the other profiles.
 - Special routes selected Apple downloads and updates directly without bypassing all shared CDNs. Microsoft, Live, Windows, Outlook, Office, OneDrive, Bing and Microsoft Copilot use MicroSoft, including Microsoft updates. GitHub Copilot and precise OpenAI/GitHub cloud-tenant matches keep their earlier policies.
 - Encrypted DNS, no-system, and no-ipv6 are enabled. Device-level DNS verification is still required.
 - Device reflection requires Quantumult X 1.9.0 build 952+ or a compatible later release.

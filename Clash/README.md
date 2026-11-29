@@ -11,7 +11,7 @@ See [cross-client recommended settings](../RECOMMENDED_SETTINGS.md) for engine-d
 - Native exports: [Loon](../Loon/README.md), [QuanX](../QuanX/README.md).
 - Optional overrides: [Stash](../Stash/README.md). Shared images: [icon](../icon/README.md).
 
-Business destinations are REJECT, DIRECT, LocalFly, ForeignFly and MicroSoft. MicroSoft is a manual selector defaulting to DIRECT, with LocalFly, ForeignFly and individual regions as alternatives. LocalFly allows TW/HK/JP/SG; ForeignFly allows SG/JP/US. Regions test every 600 seconds. Mihomo ForeignFly-AUTO uses ordered SG-to-JP-to-US fallback.
+Business destinations are REJECT, DIRECT, LocalFly, ForeignFly and MicroSoft. MicroSoft is a manual selector defaulting to DIRECT, with LocalFly, ForeignFly and individual regions as alternatives. LocalFly allows TW/HK/JP/SG/US; ForeignFly allows SG/JP/US. Regions test every 600 seconds. Mihomo ForeignFly-AUTO uses ordered SG-to-JP-to-US fallback.
 
 Priority is Forbid, LAN, adblock, Special, Applications, dedicated services, Domestic and Technology, then final fallback. Advertising rejection wins over overlapping Special or application-direct entries. GitHub including GitHub Copilot uses LocalFly; Google and overseas AI use ForeignFly; mainland AI uses DIRECT. Selected Apple downloads use Special/DIRECT. Microsoft, Live, Windows, Outlook, Office, Bing, OneDrive and Microsoft Copilot use MicroSoft, including Microsoft updates and Phone Link endpoints. Precise GitHub/OpenAI cloud-tenant rules precede MicroSoft; unrelated shared hosting/CDN roots are not added to that set. Unmatched traffic uses LocalFly.
 
