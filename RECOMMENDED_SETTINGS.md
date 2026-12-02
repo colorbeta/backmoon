@@ -62,6 +62,8 @@ See the detailed [diagram-based checklist](Loon/README.md#recommended-app-settin
 
 The profile uses a 5-second test timeout, not the diagram's 2 seconds. Keep unreviewed plugins disabled. DNS rejection returning LoopbackIP is unrelated to sideloading IP reflection. Broad bypass routes and globally disabling QUIC/STUN are not mandatory recommendations.
 
+For SideStore `10.7.0.1` loopback on iOS (Loon `Loopback.loon.lpx`, QuanX `reflected_routes = 10.7.0.1/32`, or Stash app-level tunnel loopback): in SideStore `Settings -> Connection Config`, turn **OFF** `Use Local VPN`, set `Device IP` to `10.7.0.1`, tap `Confirm`, force-quit and reopen SideStore, then reconnect the proxy VPN.
+
 ## Stash
 
 | Manual Setting | Recommendation | Default Status |
@@ -99,9 +101,9 @@ Do not change the HTTP server_check_url to HTTPS merely to match DoH: these are 
 | Application access control | Include intended apps; deliberate exclusions bypass the shared policy | **VERIFY VERSION** |
 | Android battery settings | If the VPN is killed in the background, allow necessary background operation and test | **VERIFY VERSION**; not a requirement to disable all OS power controls |
 | LAN sharing | Off unless needed | **PROFILE** uses allow-lan=false and loopback bind |
-| Controller access | Keep local-only; use a private strong secret if the API is used | **PROFILE** binds loopback but has an empty secret; this is not authenticated API protection |
+| Controller access | Keep local-only; use a private strong secret if the API is used | **PROFILE** binds loopback with placeholder `replace-with-strong-secret`; replace it with a private strong secret before enabling external/API access |
 
-The profile enables strict TUN routing, DNS interception, encrypted split DNS and concurrent TCP dialing. It intentionally has no standalone DNS listener: do not manually point the OS to 127.0.0.1:1053. In recent builds, inspect effective per-key overrides rather than assuming all imported values won. See [FlClash project](https://github.com/chen08209/FlClash), [release/override notes](https://chen08209.github.io/FlClash/), and [Mihomo DNS documentation](https://wiki.metacubex.one/config/dns/).
+The profile enables strict TUN routing, DNS interception, encrypted split DNS, `store-fake-ip`, and concurrent TCP dialing. It intentionally has no standalone DNS listener: do not manually point the OS to 127.0.0.1:1053. For EasyTier virtual networking (`10.88.0.0/24`), `tun.route-exclude-address` excludes `10.88.0.0/24` and EasyTier MagicDNS `100.100.100.101/32` from TUN capture, while `fake-ip-filter`, `Special`, and `Applications` keep EasyTier domains/processes and `alphatip.top` on direct real-IP resolution. In recent builds, inspect effective per-key overrides rather than assuming all imported values won. See [FlClash project](https://github.com/chen08209/FlClash), [release/override notes](https://chen08209.github.io/FlClash/), and [Mihomo DNS documentation](https://wiki.metacubex.one/config/dns/).
 
 ## OpenClash And Ubuntu
 

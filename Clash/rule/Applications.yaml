@@ -1,6 +1,12 @@
 payload:
   - PROCESS-NAME,easytier-core
   - PROCESS-NAME,easytier-core.exe
+  - PROCESS-NAME,easytier-gui
+  - PROCESS-NAME,easytier-gui.exe
+  - PROCESS-NAME,easytier-cli
+  - PROCESS-NAME,easytier-cli.exe
+  - PROCESS-NAME,easytier-web
+  - PROCESS-NAME,easytier-web.exe
   - PROCESS-NAME,frpc
   - PROCESS-NAME,frpc.exe
   - PROCESS-NAME,frps

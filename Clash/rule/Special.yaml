@@ -32,10 +32,19 @@ payload:
 - audiocontentdownload.apple.com
 - devimages-cdn.apple.com
 - download.developer.apple.com
+- developerservices2.apple.com
+- gsa.apple.com
+- idmsa.apple.com
 - +.apps.apple.com
 - +.itunes.apple.com
 - +.mzstatic.com
 # User-maintained direct exceptions.
+- +.alidns.com
+- +.doh.pub
+- +.dns.pub
+- +.alphatip.top
+- +.easytier.cn
+- +.easytier.top
 - +.argotunnel.com
 - +.cfargotunnel.com
 - +.t3coderelay.com

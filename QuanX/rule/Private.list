@@ -95,6 +95,7 @@ host-suffix,99.100.in-addr.arpa,direct
 host-suffix,a.e.f.ip6.arpa,direct
 host-suffix,b.e.f.ip6.arpa,direct
 host-suffix,d.f.ip6.arpa,direct
+host-suffix,et.net,direct
 host-suffix,example,direct
 host-suffix,hiwifi.com,direct
 host-suffix,home.arpa,direct

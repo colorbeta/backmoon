@@ -9,13 +9,14 @@ mode: rule
 log-level: warning
 ipv6: false
 external-controller: 127.0.0.1:9090
-secret: ''
+secret: 'replace-with-strong-secret'
 unified-delay: true
 tcp-concurrent: true
 keep-alive-idle: 600
 keep-alive-interval: 15
 profile:
   store-selected: true
+  store-fake-ip: true
 dns:
   enable: true
   listen: 0.0.0.0:1053
@@ -25,11 +26,16 @@ dns:
   use-hosts: true
   default-nameserver:
   - https://223.5.5.5/dns-query
+  - https://1.12.12.12/dns-query
   nameserver:
   - https://1.1.1.1/dns-query#LocalFly
   - https://8.8.8.8/dns-query#LocalFly
   fake-ip-filter:
-  # T3 Connect / Cloudflare Tunnel need real destination addresses.
+  # T3 Connect / Cloudflare Tunnel, EasyTier, and personal domains need real destination addresses.
+  - +.alphatip.top
+  - +.easytier.cn
+  - +.easytier.top
+  - +.et.net
   - +.argotunnel.com
   - +.cfargotunnel.com
   - +.t3coderelay.com
@@ -49,14 +55,11 @@ dns:
   - https://doh.pub/dns-query
   nameserver-policy:
     "rule-set:Special,Private":
-    - https://dns.alidns.com/dns-query
-    - https://doh.pub/dns-query
+    - https://dns.alidns.com/dns-query#DIRECT
+    - https://doh.pub/dns-query#DIRECT
     "rule-set:SteamCN,DomesticMedia":
-    - https://dns.alidns.com/dns-query
-    - https://doh.pub/dns-query
-    "+.minimax.io":
-    - https://dns.alidns.com/dns-query
-    - https://doh.pub/dns-query
+    - https://dns.alidns.com/dns-query#DIRECT
+    - https://doh.pub/dns-query#DIRECT
     "rule-set:ai":
     - https://1.1.1.1/dns-query#ForeignFly
     - https://8.8.8.8/dns-query#ForeignFly
@@ -67,8 +70,8 @@ dns:
     - https://1.1.1.1/dns-query#ForeignFly
     - https://8.8.8.8/dns-query#ForeignFly
     "rule-set:Domestic":
-    - https://dns.alidns.com/dns-query
-    - https://doh.pub/dns-query
+    - https://dns.alidns.com/dns-query#DIRECT
+    - https://doh.pub/dns-query#DIRECT
     "rule-set:MicroSoft":
     - https://dns.alidns.com/dns-query#MicroSoft
     - https://doh.pub/dns-query#MicroSoft
@@ -173,6 +176,7 @@ rules:
 # Manual deny, LAN, ads, Special/application direct, services and final fallback.
 - RULE-SET,Forbid,REJECT
 - IP-CIDR,192.168.50.0/24,DIRECT,no-resolve
+- IP-CIDR,10.88.0.0/24,DIRECT,no-resolve
 - RULE-SET,Private,DIRECT
 - RULE-SET,LanCIDR,DIRECT,no-resolve
 - RULE-SET,adblock,REJECT

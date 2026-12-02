@@ -7,10 +7,11 @@ mode: rule
 log-level: warning
 ipv6: false
 external-controller: 127.0.0.1:9090
-secret: ''
+secret: 'replace-with-strong-secret'
 unified-delay: true
 profile:
   store-selected: true
+  store-fake-ip: true
 dns:
   enable: true
   listen: 127.0.0.1:1053
@@ -20,49 +21,32 @@ dns:
   use-hosts: true
   default-nameserver:
   - https://223.5.5.5/dns-query
+  - https://1.12.12.12/dns-query
   proxy-server-nameserver:
   - https://223.5.5.5/dns-query
+  - https://1.12.12.12/dns-query
   nameserver:
-  - https://223.5.5.5/dns-query
   - https://1.1.1.1/dns-query
+  - https://8.8.8.8/dns-query
   nameserver-policy:
-    "+.cn": &domestic_dns
+    "rule-set:Special,Private,SteamCN,DomesticMedia,Domestic":
     - https://223.5.5.5/dns-query
-    - https://doh.pub/dns-query
-    "+.lan": *domestic_dns
-    "+.local": *domestic_dns
-    "+.minimax.io": *domestic_dns
-    "+.deepseek.com": *domestic_dns
-    "+.doubao.com": *domestic_dns
-    "+.qwen.ai": *domestic_dns
-    "+.qwenlm.ai": *domestic_dns
-    "+.gamersky.com": *domestic_dns
-    "+.maycur.com": *domestic_dns
-    "+.openai.com": &foreign_dns
+    - https://1.12.12.12/dns-query
+    "rule-set:MicroSoft":
+    - https://223.5.5.5/dns-query
+    - https://1.12.12.12/dns-query
+    "rule-set:ai,Google":
     - https://1.1.1.1/dns-query
     - https://8.8.8.8/dns-query
-    "+.chatgpt.com": *foreign_dns
-    "+.anthropic.com": *foreign_dns
-    "+.claude.ai": *foreign_dns
-    "+.google.com": *foreign_dns
-    "+.googleapis.com": *foreign_dns
-    "+.googleapis.cn": *foreign_dns
-    "+.xn--ngstr-lra8j.com": *foreign_dns
-    "+.gstatic.com": *foreign_dns
-    "+.googleusercontent.com": *foreign_dns
-    "+.youtube.com": *foreign_dns
-    "+.ytimg.com": *foreign_dns
-    "+.github.com": *foreign_dns
-    "+.githubusercontent.com": *foreign_dns
-    "+.githubassets.com": *foreign_dns
-    "+.telegram.org": *foreign_dns
-    "+.t.me": *foreign_dns
-    "+.telegra.ph": *foreign_dns
-    "+.steampowered.com": *foreign_dns
-    "+.steamcommunity.com": *foreign_dns
-    "+.steamstatic.com": *foreign_dns
+    "rule-set:ForeignMedia,GitHub,Telegram,Steam,apple,tiktok,Technology":
+    - https://1.1.1.1/dns-query
+    - https://8.8.8.8/dns-query
   fake-ip-filter:
-  # T3 Connect / Cloudflare Tunnel need real destination addresses.
+  # T3 Connect / Cloudflare Tunnel, EasyTier, and personal domains need real destination addresses.
+  - +.alphatip.top
+  - +.easytier.cn
+  - +.easytier.top
+  - +.et.net
   - +.argotunnel.com
   - +.cfargotunnel.com
   - +.t3coderelay.com
@@ -177,7 +161,9 @@ rules:
 # Manual deny, LAN, ads, Special/application direct, services and final fallback.
 - RULE-SET,Forbid,REJECT
 - IP-CIDR,192.168.50.0/24,DIRECT,no-resolve
+- IP-CIDR,10.88.0.0/24,DIRECT,no-resolve
 - IP-CIDR,223.5.5.5/32,DIRECT,no-resolve
+- IP-CIDR,1.12.12.12/32,DIRECT,no-resolve
 - RULE-SET,Private,DIRECT
 - RULE-SET,LanCIDR,DIRECT,no-resolve
 - RULE-SET,adblock,REJECT

@@ -2,8 +2,12 @@
 
 ## Organized rules
 
-- `Special.yaml`: locally maintained direct-first exceptions and Apple
-  system/application-store update services. Microsoft updates are in MicroSoft.
+- `Special.yaml`: locally maintained direct-first exceptions, Apple
+  system/application-store update and SideStore/developer authentication hosts
+  (`developerservices2.apple.com`, `gsa.apple.com`, `idmsa.apple.com`),
+  domestic DoH endpoints (`alidns.com`, `doh.pub`, `dns.pub`), EasyTier public
+  domains (`easytier.cn`, `easytier.top`), and `alphatip.top`. Microsoft
+  updates are in MicroSoft.
 - `MicroSoft.yaml`: Microsoft/OneDrive domain rules extracted from Technology,
   Microsoft update/connectivity domains moved from Special, and Microsoft login
   and Copilot domains moved from AI. The MicroSoft selector defaults to DIRECT
@@ -25,9 +29,13 @@
   Direct reachability and native DNS behavior still require device testing.
   Forbid and advertising keep their earlier positions. T3 Code's t3.codes
   domain remains in AI/ForeignFly; it is distinct from the relay domain.
-- `Applications.yaml`: Loyalsoldier `applications.txt` plus locally maintained
-  GameViewer process names; these applications use direct connections.
-- `Private.yaml` and `LanCIDR.yaml`: Loyalsoldier private-network rules.
+- `Applications.yaml`: Loyalsoldier `applications.txt` plus EasyTier processes
+  (`easytier-core`, `easytier-gui`, `easytier-cli`, `easytier-web` and their
+  `.exe` variants) and locally maintained GameViewer process names; these
+  applications use direct connections.
+- `Private.yaml` and `LanCIDR.yaml`: Loyalsoldier private-network rules, plus
+  EasyTier MagicDNS (`+.et.net`) in `Private.yaml`; `198.18.0.0/15` is omitted
+  from `LanCIDR.yaml` so stale Fake-IPs never fall back to `DIRECT`.
 - `ForeignMedia.yaml`: merged YouTube, Netflix, and Spotify rules. An anchored
   domain regex groups YouTube country suffixes while preserving CDN rules.
 - `DomesticMedia.yaml`: merged Bilibili, iQIYI, NetEase Music, Tencent Video,
@@ -48,8 +56,8 @@
   2026-11-19. The mixed collection uses classical YAML.
 - `DomesticIP.yaml`: independent mainland China IP ranges, available as MRS.
 - `ai.yaml`: merged locally maintained AI rules and MetaCubeX
-  `category-ai-!cn`; `apple.yaml` and `tiktok.yaml` retain
-  independent routing policies.
+  `category-ai-!cn` (with `minimax.io` deduplicated into `Domestic.yaml`);
+  `apple.yaml` and `tiktok.yaml` retain independent routing policies.
 - T3 Code: t3.codes and its subdomains use the AI policy (ForeignFly).
   This covers the official website and app.t3.codes web surface, not an
   exhaustive runtime allowlist. The coding agents use their own provider
@@ -130,8 +138,9 @@ ipstatp.com and sgpstatp.com remain separate overseas rules.
 - `Loon/rule/*.list` and `QuanX/rule/*.list` are generated from the YAML sources. Finite
   domain regexes expand into explicit suffixes. The YouTube country pattern
   uses native domain wildcards. Process-name rules are omitted from these
-  mobile exports. QX uses its native IP-filter semantics rather than
-  copying Mihomo's no-resolve option.
+  mobile exports. All `IP-CIDR` / `IP-CIDR6` entries in `Loon/rule/*.list` and
+  `QuanX/rule/*.list` retain `,no-resolve` to prevent local DNS leaks during
+  rule evaluation.
 - Loon node resources must use its native node-list format. QX enables
   KOP-XIAO's resource parser for node subscriptions. Its #cert=1 resource
   fragment forces TLS certificate verification during node conversion;
