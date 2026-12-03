@@ -80,10 +80,11 @@ Mixed domain/IP/keyword collections remain YAML.
 Forbid.yaml is a user-maintained classical deny ruleset before advertising.
 YAML profiles use RULE-SET,Forbid,REJECT; native Loon/QuanX lists are exported
 with the same REJECT policy. No forbid proxy group or hard-coded inline deny
-is needed. Its first entry exactly matches play.googleapis.com, not other
-Google domains or subdomains. Add future entries to Clash/rule/Forbid.yaml
-and regenerate native exports. Refresh the Forbid resource in each client;
-profile imports are needed only when adding the provider for the first time.
+is needed. The former `play.googleapis.com` entry is currently commented out
+in Forbid and explicitly routed under `google.yaml` (`ForeignFly`). Add future
+entries to Clash/rule/Forbid.yaml and regenerate native exports. Refresh the
+Forbid and Google resources in each client; profile imports are needed only
+when adding a provider for the first time.
 Keep this set as classical YAML rather than domain-only MRS to allow future
 supported keyword/IP rules. Existing local/plugin precedence still
 applies; placing it before advertising is not a promise to override every

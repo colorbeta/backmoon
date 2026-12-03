@@ -453,6 +453,7 @@ host-suffix,googleadsserving.cn,ForeignFly
 host-suffix,googleanalytics.com,ForeignFly
 host-suffix,googleapis.cn,ForeignFly
 host-suffix,googleapis.com,ForeignFly
+host,play.googleapis.com,ForeignFly
 host-suffix,googleapps.com,ForeignFly
 host-suffix,googlearth.com,ForeignFly
 host-suffix,googleblog.com,ForeignFly

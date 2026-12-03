@@ -26,8 +26,8 @@ Engine defaults above are not claims about a fresh FlClash installation's UI. Fl
 
 The editable Forbid ruleset precedes adblocking and maps directly to REJECT;
 there is no additional proxy group. Maintain Clash/rule/Forbid.yaml and its
-native exports. The first rule blocks exactly play.googleapis.com, including
-legitimate uses, not other googleapis.com hosts. See [rule notes](Clash/rule/SOURCES.md).
+native exports. The former `play.googleapis.com` entry is commented out in
+Forbid and moved into `google` (`ForeignFly`). See [rule notes](Clash/rule/SOURCES.md).
 
 The configured order is Forbid, LAN, adblock, Special, application-direct,
 dedicated services and broad fallback. Special does not bypass advertising.

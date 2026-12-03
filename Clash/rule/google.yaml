@@ -168,6 +168,7 @@ payload:
   - DOMAIN-SUFFIX,googleanalytics.com
   - DOMAIN-SUFFIX,googleapis.cn
   - DOMAIN-SUFFIX,googleapis.com
+  - DOMAIN,play.googleapis.com
   - DOMAIN-SUFFIX,googleapps.com
   - DOMAIN-SUFFIX,googlearth.com
   - DOMAIN-SUFFIX,googleblog.com
