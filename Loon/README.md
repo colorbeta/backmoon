@@ -14,7 +14,7 @@ Business destinations are REJECT, DIRECT, LocalFly, ForeignFly and MicroSoft. Mi
 
 ForeignFly-AUTO selects Auto_SG, Auto_JP, Auto_US in fallback order. Each region uses url-test with 600-second checks and 80 ms switching tolerance. Singapore's regional latency choice is preferred, then Japan and the US. Tolerance can retain a current node when another is only slightly faster. Native nested-policy behavior still needs device validation.
 
-Keep Airport/edgetunnel aliases when replacing subscriptions. Add new subscription aliases to Remote Filter definitions. Local nodes need explicit group membership; regional names must match the filters.
+`[Remote Filter]` omits fixed subscription aliases and matches all enabled remote subscriptions and local nodes automatically; regional names must match the filters.
 
 ## Loopback And DNS
 
