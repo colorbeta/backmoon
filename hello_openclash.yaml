@@ -187,7 +187,7 @@ rules:
 - RULE-SET,GitHub,LocalFly
 - RULE-SET,ForeignMedia,LocalFly
 - RULE-SET,Google,ForeignFly
-- AND,((RULE-SET,ai),(NOT,((RULE-SET,Domestic)))),ForeignFly
+- RULE-SET,ai,ForeignFly
 - RULE-SET,MicroSoft,MicroSoft
 - RULE-SET,Telegram,LocalFly
 - RULE-SET,Steam,LocalFly
