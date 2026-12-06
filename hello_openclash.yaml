@@ -6,6 +6,7 @@ tproxy-port: 7895
 allow-lan: true
 bind-address: '*'
 mode: rule
+find-process-mode: off
 log-level: warning
 ipv6: false
 external-controller: 127.0.0.1:9090
@@ -25,8 +26,9 @@ dns:
   fake-ip-range: 198.18.0.1/16
   use-hosts: true
   default-nameserver:
-  - https://223.5.5.5/dns-query
-  - https://1.12.12.12/dns-query
+  - 223.5.5.5
+  - 223.6.6.6
+  - 119.29.29.29
   nameserver:
   - https://1.1.1.1/dns-query#LocalFly
   - https://8.8.8.8/dns-query#LocalFly
@@ -49,17 +51,17 @@ dns:
   respect-rules: true
   proxy-server-nameserver:
   - https://dns.alidns.com/dns-query
-  - https://doh.pub/dns-query
+  - https://223.6.6.6/dns-query
   direct-nameserver:
   - https://dns.alidns.com/dns-query
-  - https://doh.pub/dns-query
+  - https://223.6.6.6/dns-query
   nameserver-policy:
     "rule-set:Special,Private":
     - https://dns.alidns.com/dns-query#DIRECT
-    - https://doh.pub/dns-query#DIRECT
+    - https://223.6.6.6/dns-query#DIRECT
     "rule-set:SteamCN,DomesticMedia":
     - https://dns.alidns.com/dns-query#DIRECT
-    - https://doh.pub/dns-query#DIRECT
+    - https://223.6.6.6/dns-query#DIRECT
     "rule-set:ai":
     - https://1.1.1.1/dns-query#ForeignFly
     - https://8.8.8.8/dns-query#ForeignFly
@@ -71,10 +73,13 @@ dns:
     - https://8.8.8.8/dns-query#ForeignFly
     "rule-set:Domestic":
     - https://dns.alidns.com/dns-query#DIRECT
-    - https://doh.pub/dns-query#DIRECT
+    - https://223.6.6.6/dns-query#DIRECT
+    "+.msftconnecttest.com":
+    - https://1.1.1.1/dns-query#LocalFly
+    - https://8.8.8.8/dns-query#LocalFly
     "rule-set:MicroSoft":
-    - https://dns.alidns.com/dns-query#MicroSoft
-    - https://doh.pub/dns-query#MicroSoft
+    - https://dns.alidns.com/dns-query#DIRECT
+    - https://223.6.6.6/dns-query#DIRECT
     "rule-set:Technology":
     - https://1.1.1.1/dns-query#LocalFly
     - https://8.8.8.8/dns-query#LocalFly
@@ -88,7 +93,7 @@ proxy-providers:
     health-check:
       enable: true
       lazy: false
-      interval: 600
+      interval: 180
       url: https://www.gstatic.com/generate_204
 proxy-groups:
 - name: MicroSoft
@@ -106,70 +111,69 @@ proxy-groups:
   icon: https://raw.githubusercontent.com/colorbeta/backmoon/test/icon/Auto.png
   type: url-test
   hidden: true
-  proxies: [Auto_TW, Auto_HK, Auto_JP, Auto_SG, Auto_US]
+  use:
+  - Airport
+  filter: '(?i)香港|港[ _-]*[0-9]|🇭🇰|台湾|台灣|臺灣|台北|臺北|台[ _-]*[0-9]|🇹🇼|日本|东京|東京|大阪|日[ _-]*[0-9]|🇯🇵|新加坡|狮城|獅城|🇸🇬|美国|美國|美[ _-]*[0-9]|🇺🇸|(^|[^a-z])(HK|HKG|Hong[ _-]*Kong|TW|TWN|Taiwan|Taipei|JP|JPN|OCJP[0-9]*|Japan|Tokyo|Osaka|SG|SGP|Singapore|US|USA|United[ _-]*States|America)([^a-z]|$)'
   url: https://www.gstatic.com/generate_204
-  interval: 600
+  interval: 180
   tolerance: 80
+  lazy: false
 - name: ForeignFly-AUTO
   icon: https://raw.githubusercontent.com/colorbeta/backmoon/test/icon/Auto.png
   type: fallback
   hidden: true
   proxies: [Auto_SG, Auto_JP, Auto_US]
   url: https://www.gstatic.com/generate_204
-  interval: 600
+  interval: 180
+  lazy: true
 - name: Auto_HK
   icon: https://raw.githubusercontent.com/colorbeta/backmoon/test/icon/HongKong.png
   type: url-test
-  empty-fallback: REJECT
   use:
   - Airport
   filter: '(?i)香港|港[ _-]*[0-9]|🇭🇰|(^|[^a-z])(HK|HKG|Hong[ _-]*Kong)([^a-z]|$)'
   url: https://www.gstatic.com/generate_204
-  interval: 600
+  interval: 180
   tolerance: 80
   lazy: false
 - name: Auto_TW
   icon: https://raw.githubusercontent.com/colorbeta/backmoon/test/icon/Taiwan.png
   type: url-test
-  empty-fallback: REJECT
   use:
   - Airport
   filter: '(?i)台湾|台灣|臺灣|台北|臺北|台[ _-]*[0-9]|🇹🇼|(^|[^a-z])(TW|TWN|Taiwan|Taipei)([^a-z]|$)'
   url: https://www.gstatic.com/generate_204
-  interval: 600
+  interval: 180
   tolerance: 80
   lazy: false
 - name: Auto_JP
   icon: https://raw.githubusercontent.com/colorbeta/backmoon/test/icon/Japan.png
   type: url-test
-  empty-fallback: REJECT
   use:
   - Airport
-  filter: '(?i)日本|东京|東京|大阪|日[ _-]*[0-9]|🇯🇵|(^|[^a-z])(JP|JPN|Japan|Tokyo|Osaka)([^a-z]|$)'
+  filter: '(?i)日本|东京|東京|大阪|日[ _-]*[0-9]|🇯🇵|(^|[^a-z])(JP|JPN|OCJP[0-9]*|Japan|Tokyo|Osaka)([^a-z]|$)'
   url: https://www.gstatic.com/generate_204
-  interval: 600
+  interval: 180
   tolerance: 80
   lazy: false
 - name: Auto_SG
   icon: https://raw.githubusercontent.com/colorbeta/backmoon/test/icon/Singapore.png
   type: url-test
-  empty-fallback: REJECT
   use:
   - Airport
   filter: '(?i)新加坡|狮城|獅城|🇸🇬|(^|[^a-z])(SG|SGP|Singapore)([^a-z]|$)'
   url: https://www.gstatic.com/generate_204
-  interval: 600
+  interval: 180
   tolerance: 80
   lazy: false
 - name: Auto_US
   icon: https://raw.githubusercontent.com/colorbeta/backmoon/test/icon/UnitedStates.png
   type: url-test
-  empty-fallback: REJECT
   use:
   - Airport
   filter: '(?i)美国|美國|美[ _-]*[0-9]|🇺🇸|(^|[^a-z])(US|USA|United[ _-]*States|America)([^a-z]|$)'
   url: https://www.gstatic.com/generate_204
-  interval: 600
+  interval: 180
   tolerance: 80
   lazy: false
 rules:
@@ -181,13 +185,13 @@ rules:
 - RULE-SET,LanCIDR,DIRECT,no-resolve
 - RULE-SET,adblock,REJECT
 - RULE-SET,Special,DIRECT
-- RULE-SET,Applications,DIRECT
 - RULE-SET,SteamCN,DIRECT
 - RULE-SET,DomesticMedia,DIRECT
 - RULE-SET,GitHub,LocalFly
 - RULE-SET,ForeignMedia,LocalFly
 - RULE-SET,Google,ForeignFly
 - AND,((RULE-SET,ai),(NOT,((RULE-SET,Domestic)))),ForeignFly
+- DOMAIN,www.msftconnecttest.com,LocalFly
 - RULE-SET,MicroSoft,MicroSoft
 - RULE-SET,Telegram,LocalFly
 - RULE-SET,Steam,LocalFly
@@ -218,12 +222,6 @@ rule-providers:
     format: mrs
     url: https://raw.githubusercontent.com/colorbeta/backmoon/test/Clash/mrs/Special.mrs
     path: ./Clash/mrs/Special.mrs
-    interval: 86400
-  Applications:
-    type: http
-    behavior: classical
-    url: https://raw.githubusercontent.com/colorbeta/backmoon/test/Clash/rule/Applications.yaml
-    path: ./Clash/rule/Applications.yaml
     interval: 86400
   Private:
     type: http

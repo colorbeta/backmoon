@@ -39,7 +39,7 @@ still needs to be considered when adding future exceptions.
 | Normal routing | Rule mode | Rule mode | Rule/filter mode | Rule mode |
 | VPN / interception | TUN Only for the diagram's DNS-blocking workflow | Native Stash VPN | Native QuanX VPN | TUN enabled for system-wide capture |
 | ForeignFly | Auto_SG, then Auto_JP, then Auto_US | Same region priority | Manual region, defaults to Auto_SG | Same priority as Loon/Stash |
-| Regional selection | Latency test, 600 s, 80 ms tolerance | Same | Same | Same |
+| Regional selection | Latency test, 600 s, 80 ms tolerance | Latency test, 180 s, 80 ms tolerance | Latency test, 600 s, 80 ms tolerance | Latency test, 180 s, 80 ms tolerance |
 | Device reflection | Enabled plugin for 10.7.0.1 | App loopback-route setting, only if needed | reflected_routes enabled; requires build 952+ | Not enabled by this profile |
 | MITM | Only for enabled HTTPS-rewrite plugins and a personal trusted CA | Optional JD override only when explicitly enabled | Off unless deliberately adding a reviewed rewrite | Not configured by this project's profile |
 
@@ -107,7 +107,7 @@ The profile enables strict TUN routing, DNS interception, encrypted split DNS, `
 
 ## OpenClash And Ubuntu
 
-- OpenClash: enable the router's supported DNS interception workflow, make Dnsmasq forward only to the intended resolver, and avoid competing hijackers. Inspect whether OpenClash UI settings overwrite profile DNS/groups. Keep IPv6 disabled until end-to-end routing is verified. Router defaults are **VERIFY VERSION**.
+- OpenClash: sets `find-process-mode: off` and omits `Applications` (since a router cannot observe LAN client process names); enable the router's supported DNS interception workflow, make Dnsmasq forward only to the intended resolver, and avoid competing hijackers. Inspect whether OpenClash UI settings overwrite profile DNS/groups. Keep IPv6 disabled until end-to-end routing is verified. Router defaults are **VERIFY VERSION**.
 - Ubuntu Mihomo: grant TUN/route permissions, inspect existing local DNS listeners before enabling any standalone DNS service, and verify routing after restart. The desktop FlClash port-binding workaround is not a reason to remove a server listener that another device intentionally uses.
 
 ## Verification After Applying Settings
@@ -124,7 +124,7 @@ checked separately; no live tunnel test was performed.
 
 1. Confirm the active profile and rule mode. Avoid another VPN or DNS-interception tool competing for the same traffic.
 2. Confirm private subscription resources load and each expected region has usable candidates. Do not enable public placeholders.
-3. Check a mainland domain uses DIRECT, ChatGPT/Google use ForeignFly, GitHub uses LocalFly, Apple update hosts use Special/DIRECT, and Microsoft/Live/Windows/Outlook hosts use MicroSoft with DIRECT selected by default. Microsoft updates and Microsoft Copilot follow that same selector; GitHub Copilot remains on the GitHub policy.
+3. Check a mainland domain uses DIRECT, ChatGPT/Google use ForeignFly, GitHub uses LocalFly, Apple update hosts use Special/DIRECT, `www.msftconnecttest.com` uses LocalFly, and Microsoft/Live/Windows/Outlook hosts use MicroSoft with DIRECT selected by default. Microsoft updates and Microsoft Copilot follow that same selector; GitHub Copilot remains on the GitHub policy.
 4. Reconnect after tunnel changes. During DNS diagnostics, account for browser Secure DNS, Android Private DNS and app-owned DoH; disabling them temporarily for a controlled test is not a universal security recommendation.
 5. Inspect actual DNS requests and connection exits on Wi-Fi and cellular. One leak-test webpage cannot establish all-app behavior.
 6. Test any sideloaded tool independently. Reflection is not the same as DIRECT routing or DNS loopback rejection.
