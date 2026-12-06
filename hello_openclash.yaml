@@ -74,9 +74,6 @@ dns:
     "rule-set:Domestic":
     - https://dns.alidns.com/dns-query#DIRECT
     - https://223.6.6.6/dns-query#DIRECT
-    "+.msftconnecttest.com":
-    - https://1.1.1.1/dns-query#LocalFly
-    - https://8.8.8.8/dns-query#LocalFly
     "rule-set:MicroSoft":
     - https://dns.alidns.com/dns-query#DIRECT
     - https://223.6.6.6/dns-query#DIRECT
@@ -191,7 +188,6 @@ rules:
 - RULE-SET,ForeignMedia,LocalFly
 - RULE-SET,Google,ForeignFly
 - AND,((RULE-SET,ai),(NOT,((RULE-SET,Domestic)))),ForeignFly
-- DOMAIN,www.msftconnecttest.com,LocalFly
 - RULE-SET,MicroSoft,MicroSoft
 - RULE-SET,Telegram,LocalFly
 - RULE-SET,Steam,LocalFly

@@ -469,7 +469,6 @@ host-suffix,msftauth.cn,MicroSoft
 host-suffix,msftauth.net,MicroSoft
 host-suffix,msftauthimages.net,MicroSoft
 host-suffix,msftcenterone.cn,MicroSoft
-host-suffix,msftconnecttest.com,MicroSoft
 host-suffix,msfteducation.ca,MicroSoft
 host-suffix,msftidentity.com,MicroSoft
 host-suffix,msftnet.org,MicroSoft
@@ -583,7 +582,6 @@ host-suffix,prod.do.dsp.mp.microsoft.com,MicroSoft
 host-suffix,update.microsoft.com,MicroSoft
 host,definitionupdates.microsoft.com,MicroSoft
 host-suffix,api.cdp.microsoft.com,MicroSoft
-host,www.msftconnecttest.com,MicroSoft
 host,dns.msftncsi.com,MicroSoft
 host,www.msftncsi.com,MicroSoft
 host,copilot.microsoft.com,MicroSoft

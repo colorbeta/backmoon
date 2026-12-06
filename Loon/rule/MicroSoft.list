@@ -469,7 +469,6 @@ DOMAIN-SUFFIX,msftauth.cn
 DOMAIN-SUFFIX,msftauth.net
 DOMAIN-SUFFIX,msftauthimages.net
 DOMAIN-SUFFIX,msftcenterone.cn
-DOMAIN-SUFFIX,msftconnecttest.com
 DOMAIN-SUFFIX,msfteducation.ca
 DOMAIN-SUFFIX,msftidentity.com
 DOMAIN-SUFFIX,msftnet.org
@@ -583,7 +582,6 @@ DOMAIN-SUFFIX,prod.do.dsp.mp.microsoft.com
 DOMAIN-SUFFIX,update.microsoft.com
 DOMAIN,definitionupdates.microsoft.com
 DOMAIN-SUFFIX,api.cdp.microsoft.com
-DOMAIN,www.msftconnecttest.com
 DOMAIN,dns.msftncsi.com
 DOMAIN,www.msftncsi.com
 DOMAIN,copilot.microsoft.com

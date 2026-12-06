@@ -33,9 +33,6 @@ dns:
     "rule-set:Special,Private,SteamCN,DomesticMedia,Domestic":
     - https://223.5.5.5/dns-query
     - https://223.6.6.6/dns-query
-    "+.msftconnecttest.com":
-    - https://1.1.1.1/dns-query
-    - https://8.8.8.8/dns-query
     "rule-set:MicroSoft":
     - https://223.5.5.5/dns-query
     - https://223.6.6.6/dns-query
@@ -183,7 +180,6 @@ rules:
 - RULE-SET,ForeignMedia,LocalFly
 - RULE-SET,Google,ForeignFly
 - AND,((RULE-SET,ai),(NOT,((RULE-SET,Domestic)))),ForeignFly
-- DOMAIN,www.msftconnecttest.com,LocalFly
 - RULE-SET,MicroSoft,MicroSoft
 - RULE-SET,Telegram,LocalFly
 - RULE-SET,Steam,LocalFly
