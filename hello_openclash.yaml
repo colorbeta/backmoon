@@ -6,7 +6,7 @@ tproxy-port: 7895
 allow-lan: true
 bind-address: '*'
 mode: rule
-find-process-mode: off
+find-process-mode: "off"
 log-level: warning
 ipv6: false
 external-controller: 127.0.0.1:9090
