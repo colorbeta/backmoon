@@ -176,8 +176,6 @@ proxy-groups:
 rules:
 # Manual deny, LAN, ads, Special/application direct, services and final fallback.
 - RULE-SET,Forbid,REJECT
-- IP-CIDR,192.168.50.0/24,DIRECT,no-resolve
-- IP-CIDR,10.88.0.0/24,DIRECT,no-resolve
 - RULE-SET,Private,DIRECT
 - RULE-SET,LanCIDR,DIRECT,no-resolve
 - RULE-SET,adblock,REJECT
