@@ -76,14 +76,26 @@ proxy-groups:
 - name: MicroSoft
   type: select
   proxies: [DIRECT, LocalFly, ForeignFly, Auto_HK, Auto_TW, Auto_JP, Auto_SG, Auto_US]
+  ssid-policy:
+    Symantec_5G1: DIRECT
+    Symantec_5G2: DIRECT
+    default: DIRECT
 - name: LocalFly
   icon: https://raw.githubusercontent.com/colorbeta/backmoon/test/icon/LocalFly.png
   type: select
-  proxies: [LocalFly-AUTO, Auto_TW, Auto_HK, Auto_JP, Auto_SG, Auto_US]
+  proxies: [LocalFly-AUTO, Auto_TW, Auto_HK, Auto_JP, Auto_SG, Auto_US, DIRECT]
+  ssid-policy:
+    Symantec_5G1: DIRECT
+    Symantec_5G2: DIRECT
+    default: LocalFly-AUTO
 - name: ForeignFly
   icon: https://raw.githubusercontent.com/colorbeta/backmoon/test/icon/ForeignFly.png
   type: select
-  proxies: [ForeignFly-AUTO, Auto_SG, Auto_JP, Auto_US]
+  proxies: [ForeignFly-AUTO, Auto_SG, Auto_JP, Auto_US, DIRECT]
+  ssid-policy:
+    Symantec_5G1: DIRECT
+    Symantec_5G2: DIRECT
+    default: ForeignFly-AUTO
 - name: LocalFly-AUTO
   icon: https://raw.githubusercontent.com/colorbeta/backmoon/test/icon/Auto.png
   type: url-test
