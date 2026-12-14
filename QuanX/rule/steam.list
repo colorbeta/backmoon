@@ -42,7 +42,6 @@ host-suffix,valve.net,LocalFly
 host-suffix,valvesoftware.com,LocalFly
 host-suffix,wmsjsteam.com,LocalFly
 host,a4e8s8k3.map2.ssl.hwcdn.net,LocalFly
-host,alibaba.cdn.steampipe.steamcontent.com,LocalFly
 host,f3b7q2p3.ssl.hwcdn.net,LocalFly
 host,lv.queniujq.cn,LocalFly
 host,steambroadcast.akamaized.net,LocalFly
@@ -60,3 +59,4 @@ host,steamusercontent-a.akamaihd.net,LocalFly
 host,steamuserimages-a.akamaihd.net,LocalFly
 host,steamvideo-a.akamaihd.net,LocalFly
 host,xz.pphimalayanrt.com,LocalFly
+host-suffix,steamos.cloud,LocalFly

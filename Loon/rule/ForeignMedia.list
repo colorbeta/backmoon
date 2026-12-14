@@ -1,7 +1,6 @@
 # Generated from ForeignMedia.yaml. Policy is assigned by the profile.
 # iOS exports omit process-name matching.
 DOMAIN-SUFFIX,googlevideo.com
-DOMAIN-SUFFIX,gvt1.com
 DOMAIN-SUFFIX,video.google.com
 DOMAIN-SUFFIX,youtu.be
 DOMAIN-WILDCARD,youtube.??

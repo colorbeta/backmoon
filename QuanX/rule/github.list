@@ -37,13 +37,8 @@ host-suffix,github.io,LocalFly
 host-suffix,github.career,LocalFly
 host-suffix,githubsupport.com,LocalFly
 host-suffix,octocaptcha.com,LocalFly
-host,copilot-proxy.githubusercontent.com,LocalFly
-host,copilot-telemetry-service.githubusercontent.com,LocalFly
-host,copilot-telemetry.githubusercontent.com,LocalFly
-host,copilot-workspace.githubnext.com,LocalFly
 host,copilotprodattachments.blob.core.windows.net,LocalFly
 host,github-api.arkoselabs.com,LocalFly
-host,github-cloud.s3.amazonaws.com,LocalFly
 host,github-production-release-asset-2e65be.s3.amazonaws.com,LocalFly
 host,github-production-repository-file-5c1aeb.s3.amazonaws.com,LocalFly
 host,github-production-repository-image-32fea6.s3.amazonaws.com,LocalFly
@@ -69,3 +64,4 @@ host,productionresultssa6.blob.core.windows.net,LocalFly
 host,productionresultssa7.blob.core.windows.net,LocalFly
 host,productionresultssa8.blob.core.windows.net,LocalFly
 host,productionresultssa9.blob.core.windows.net,LocalFly
+host,production-copilot-host-westus.webpubsub.azure.com,LocalFly

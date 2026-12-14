@@ -8,9 +8,9 @@ Editable sources are in Clash/rule; supported binary exports are in Clash/mrs. M
 | Forbid.yaml | YAML only | Editable manual deny rules; native exports are generated | REJECT |
 | ai.yaml | ai.mrs | Overseas AI domains | ForeignFly |
 | Domestic.yaml | YAML only | Mainland AI, banks, domains, keywords, direct IP exceptions | DIRECT |
-| DomesticIP.yaml | DomesticIP.mrs | Mainland IP prefixes | DIRECT |
+| DomesticIP.yaml | DomesticIP.mrs | Mainland IP prefixes (plain `ipcidr` YAML) | DIRECT |
 | github.yaml | YAML only | GitHub, Copilot, related dependencies and anchored regex | LocalFly |
-| google.yaml | YAML only | Google domains, IPs and FCM | ForeignFly |
+| google.yaml | google_domain.mrs + google_ip.mrs | Google domains, IPs and FCM (split domain/ipcidr MRS for Mihomo) | ForeignFly |
 | LanCIDR.yaml | LanCIDR.mrs | Private IP ranges | DIRECT |
 | MicroSoft.yaml | MicroSoft.mrs | Microsoft, Live, Windows, Outlook and related services; finite regexes expand for binary export | MicroSoft (DIRECT by default) |
 | Private.yaml | Private.mrs | Private-network domains | DIRECT |
@@ -31,9 +31,9 @@ MRS can compact duplicate suffixes and merge IP ranges, so decoded counts need n
 
 ## Groups
 
-Business destinations are REJECT, DIRECT, LocalFly, ForeignFly and MicroSoft. MicroSoft defaults to DIRECT and can select LocalFly, ForeignFly or an individual region. LocalFly allows TW/HK/JP/SG/US; ForeignFly allows SG/JP/US. Visible groups are Auto_HK, Auto_TW, Auto_JP, Auto_SG and Auto_US, with 180-second checks in YAML profiles (600 seconds in Loon/QuanX) and 80 ms switching tolerance.
+Business destinations are REJECT, DIRECT, LocalFly, ForeignFly and MicroSoft. MicroSoft defaults to DIRECT and can select LocalFly, ForeignFly or an individual region. LocalFly allows TW/HK/JP/SG/US; ForeignFly allows SG/JP/US. Visible groups are Auto_HK, Auto_TW, Auto_JP, Auto_SG and Auto_US, with 180-second checks in YAML profiles (600 seconds in Loon/QuanX) and 50 ms switching tolerance (80 ms in Loon/QuanX).
 
-In Mihomo profiles, ForeignFly-AUTO uses ordered SG-to-JP-to-US fallback; each region uses latency selection. Loon and QuanX have different native behavior documented in their READMEs. Process rules only work where the client can identify the originating process, not on a bypass router observing Windows traffic.
+In Mihomo profiles, ForeignFly-AUTO uses active (`lazy: false`) ordered SG-to-JP-to-US fallback; each region uses latency selection, excluding dead CF XHTTP nodes (`SG 🇸🇬|链式SOCKS5`). Loon and QuanX have different native behavior documented in their READMEs. Process rules only work where the client can identify the originating process, not on a bypass router observing Windows traffic.
 
 ## Conversion
 
@@ -59,4 +59,4 @@ Rule providers contain match conditions; the main profile selects the resulting 
 | MRS, domain behavior | Compressed domain match data |
 | MRS, ipcidr behavior | Compressed IP prefixes |
 
-Each MRS file has one behavior. Mixed domain/IP rules can be split into separate binary files or retained as classical YAML. Google and Telegram remain merged YAML; Domestic remains a mixed provider, while DomesticIP is independent.
+Each MRS file has one behavior. Mixed domain/IP rules can be split into separate binary files or retained as classical YAML. Google is split into `google_domain.mrs` and `google_ip.mrs` for Mihomo profiles while remaining a unified classical YAML for Stash; Telegram remains merged YAML; Domestic remains a mixed provider, while DomesticIP is independent in plain `ipcidr` format.

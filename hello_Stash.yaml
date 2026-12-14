@@ -59,6 +59,11 @@ dns:
   - +.msftncsi.com
   - time.*.com
   - +.pool.ntp.org
+  - +.ntp.ubuntu.com
+  - ntp.*.com
+  - '*.ntp.org.cn'
+  - time.*.gov
+  - time.*.edu.cn
   follow-rule: true
 proxy-providers:
   Airport:
@@ -102,10 +107,11 @@ proxy-groups:
   hidden: true
   use:
   - Airport
+  exclude-filter: '(?i)SG 🇸🇬|链式SOCKS5'
   filter: '(?i)香港|港[ _-]*[0-9]|🇭🇰|台湾|台灣|臺灣|台北|臺北|台[ _-]*[0-9]|🇹🇼|日本|东京|東京|大阪|日[ _-]*[0-9]|🇯🇵|新加坡|狮城|獅城|🇸🇬|美国|美國|美[ _-]*[0-9]|🇺🇸|(^|[^a-z])(HK|HKG|Hong[ _-]*Kong|TW|TWN|Taiwan|Taipei|JP|JPN|OCJP[0-9]*|Japan|Tokyo|Osaka|SG|SGP|Singapore|US|USA|United[ _-]*States|America)([^a-z]|$)'
   url: https://www.gstatic.com/generate_204
   interval: 180
-  tolerance: 80
+  tolerance: 50
   lazy: false
 - name: ForeignFly-AUTO
   icon: https://raw.githubusercontent.com/colorbeta/backmoon/test/icon/Auto.png
@@ -114,7 +120,7 @@ proxy-groups:
   proxies: [Auto_SG, Auto_JP, Auto_US]
   url: https://www.gstatic.com/generate_204
   interval: 180
-  lazy: true
+  lazy: false
 - name: Auto_HK
   icon: https://raw.githubusercontent.com/colorbeta/backmoon/test/icon/HongKong.png
   type: url-test
@@ -125,7 +131,7 @@ proxy-groups:
   filter: '(?i)香港|港[ _-]*[0-9]|🇭🇰|(^|[^a-z])(HK|HKG|Hong[ _-]*Kong)([^a-z]|$)'
   url: https://www.gstatic.com/generate_204
   interval: 180
-  tolerance: 80
+  tolerance: 50
   lazy: false
 - name: Auto_TW
   icon: https://raw.githubusercontent.com/colorbeta/backmoon/test/icon/Taiwan.png
@@ -137,7 +143,7 @@ proxy-groups:
   filter: '(?i)台湾|台灣|臺灣|台北|臺北|台[ _-]*[0-9]|🇹🇼|(^|[^a-z])(TW|TWN|Taiwan|Taipei)([^a-z]|$)'
   url: https://www.gstatic.com/generate_204
   interval: 180
-  tolerance: 80
+  tolerance: 50
   lazy: false
 - name: Auto_JP
   icon: https://raw.githubusercontent.com/colorbeta/backmoon/test/icon/Japan.png
@@ -149,7 +155,7 @@ proxy-groups:
   filter: '(?i)日本|东京|東京|大阪|日[ _-]*[0-9]|🇯🇵|(^|[^a-z])(JP|JPN|OCJP[0-9]*|Japan|Tokyo|Osaka)([^a-z]|$)'
   url: https://www.gstatic.com/generate_204
   interval: 180
-  tolerance: 80
+  tolerance: 50
   lazy: false
 - name: Auto_SG
   icon: https://raw.githubusercontent.com/colorbeta/backmoon/test/icon/Singapore.png
@@ -158,10 +164,11 @@ proxy-groups:
   - REJECT
   use:
   - Airport
+  exclude-filter: '(?i)SG 🇸🇬|链式SOCKS5'
   filter: '(?i)新加坡|狮城|獅城|🇸🇬|(^|[^a-z])(SG|SGP|Singapore)([^a-z]|$)'
   url: https://www.gstatic.com/generate_204
   interval: 180
-  tolerance: 80
+  tolerance: 50
   lazy: false
 - name: Auto_US
   icon: https://raw.githubusercontent.com/colorbeta/backmoon/test/icon/UnitedStates.png
@@ -173,7 +180,7 @@ proxy-groups:
   filter: '(?i)美国|美國|美[ _-]*[0-9]|🇺🇸|(^|[^a-z])(US|USA|United[ _-]*States|America)([^a-z]|$)'
   url: https://www.gstatic.com/generate_204
   interval: 180
-  tolerance: 80
+  tolerance: 50
   lazy: false
 rules:
 # Manual deny, LAN, ads, Special/application direct, services and final fallback.

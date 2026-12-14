@@ -1,3 +1,8 @@
-payload: []
-# User-maintained deny rules. Referenced before advertising providers.
-# - DOMAIN,play.googleapis.com
+payload:
+  # User-maintained deny rules. Referenced before advertising providers.
+  # - DOMAIN,play.googleapis.com
+  - DOMAIN-SUFFIX,invalid
+  - DOMAIN,ipv6check-http.steamserver.net
+  - DOMAIN-SUFFIX,mcdn.bilivideo.cn
+  - DOMAIN-SUFFIX,events.data.microsoft.com
+  - DOMAIN,settings-win.data.microsoft.com

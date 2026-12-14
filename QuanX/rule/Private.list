@@ -100,7 +100,6 @@ host-suffix,example,direct
 host-suffix,hiwifi.com,direct
 host-suffix,home.arpa,direct
 host-suffix,internal,direct
-host-suffix,invalid,direct
 host-suffix,kis.v2.scr.kaspersky-labs.com,direct
 host-suffix,lan,direct
 host-suffix,leike.cc,direct
@@ -131,3 +130,5 @@ host,tplogin.cn,direct
 host,www.asusrouter.com,direct
 host,www.miwifi.com,direct
 host,www.routerlogin.com,direct
+host-suffix,localhost.weixin.qq.com,direct
+host-suffix,localhost.work.weixin.qq.com,direct

@@ -48,3 +48,10 @@ host-suffix,cfargotunnel.com,direct
 host-suffix,t3coderelay.com,direct
 host-suffix,oracle.com,direct
 host-suffix,epicgames.com,direct
+host-suffix,epicgamescdn.com,direct
+host-suffix,egdownload.fastly-edge.com,direct
+host,epicgames-download1.akamaized.net,direct
+host-suffix,epicgames.dev,direct
+host-suffix,eac-cdn.com,direct
+host-suffix,easyanticheat.net,direct
+host-suffix,ntp.ubuntu.com,direct

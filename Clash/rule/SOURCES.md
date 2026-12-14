@@ -6,8 +6,16 @@
   system/application-store update and SideStore/developer authentication hosts
   (`developerservices2.apple.com`, `gsa.apple.com`, `idmsa.apple.com`),
   domestic DoH endpoints (`alidns.com`, `doh.pub`, `dns.pub`), EasyTier public
-  domains (`easytier.cn`, `easytier.top`), and `alphatip.top`. Microsoft
-  updates are in MicroSoft.
+  domains (`easytier.cn`, `easytier.top`), `alphatip.top`, Epic Games
+  download/CDN hosts (`epicgames.com`, `epicgamescdn.com`,
+  `egdownload.fastly-edge.com`, `epicgames-download1.akamaized.net`,
+  `epicgames.dev`, `eac-cdn.com`, `easyanticheat.net`), and `ntp.ubuntu.com`.
+  Microsoft updates are in MicroSoft.
+- `Forbid.yaml`: user-maintained deny rules before adblock (`invalid` TLD,
+  `ipv6check-http.steamserver.net`, `mcdn.bilivideo.cn`, and Microsoft
+  telemetry `events.data.microsoft.com` / `settings-win.data.microsoft.com`).
+- `steam_cn.yaml`: mainland Steam download/CDN hosts (broad `steamserver.net`
+  was removed so overseas CM servers and IPv6 probes are not forced direct).
 - `MicroSoft.yaml`: Microsoft/OneDrive domain rules extracted from Technology,
   Microsoft update/connectivity domains moved from Special, and Microsoft login
   and Copilot domains moved from AI. The MicroSoft selector defaults to DIRECT
@@ -37,24 +45,28 @@
   EasyTier MagicDNS (`+.et.net`) in `Private.yaml`; `198.18.0.0/15` is omitted
   from `LanCIDR.yaml` so stale Fake-IPs never fall back to `DIRECT`.
 - `ForeignMedia.yaml`: merged YouTube, Netflix, and Spotify rules. An anchored
-  domain regex groups YouTube country suffixes while preserving CDN rules.
+  domain regex groups YouTube country suffixes while preserving CDN rules
+  (`gvt1.com` was removed so Google/Android updates stay on `Google`/`ForeignFly`).
 - `DomesticMedia.yaml`: merged Bilibili, iQIYI, NetEase Music, Tencent Video,
   Youku, Quark, and AliPan rules.
 - `google.yaml`: merged MetaCubeX Google domains/IPs and blackmatrix7 FCM
-  rules. One classical YAML provider sends them through `ForeignFly`.
+  rules. Mihomo profiles split this into `google_domain.mrs` and `google_ip.mrs`
+  while Stash uses the canonical classical YAML.
 - `github.yaml`, `steam.yaml`, and `steam_cn.yaml`: MetaCubeX service rules.
 - `telegram.yaml`: merged Telegram domains and IP ranges, using one YAML
   provider and the `LocalFly` policy.
 - Repeated country suffixes in the Google, GitHub, Telegram, bank, domestic
   media, and technology lists use anchored regexes with explicit suffixes.
-- `Technology.yaml`: remaining technology rules retained as a fallback for
-  PayPal, shared cloud/CDN infrastructure and dependencies not caught earlier.
+- `Technology.yaml`: pruned to non-shadowed technology rules retained as a fallback for
+  PayPal, `msftconnecttest.com`, `img-s-msn-com.akamaized.net`, shared cloud/CDN
+  infrastructure and dependencies not caught earlier.
 - `Domestic.yaml`: unified local direct exceptions, domestic AI and banks,
   the complete dler Domestic rules, and the former DomesticExtra remainder.
   Exact duplicate rules are removed. Updated against dler Domestic,
   MetaCubeX category-bank-cn/category-ai-cn and v2fly category-bank-cn on
   2026-11-19. The mixed collection uses classical YAML.
-- `DomesticIP.yaml`: independent mainland China IP ranges, available as MRS.
+- `DomesticIP.yaml`: independent mainland China IPv4/IPv6 ranges from
+  MetaCubeX `geoip/cn` in plain `ipcidr` YAML format, available as MRS.
 - `ai.yaml`: merged locally maintained AI rules and MetaCubeX
   `category-ai-!cn` (with `minimax.io` deduplicated into `Domestic.yaml`);
   `apple.yaml` and `tiktok.yaml` retain independent routing policies.

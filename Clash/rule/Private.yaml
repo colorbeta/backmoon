@@ -99,7 +99,6 @@ payload:
   - '+.hiwifi.com'
   - '+.home.arpa'
   - '+.internal'
-  - '+.invalid'
   - '+.kis.v2.scr.kaspersky-labs.com'
   - '+.lan'
   - '+.leike.cc'
@@ -130,3 +129,5 @@ payload:
   - 'www.asusrouter.com'
   - 'www.miwifi.com'
   - 'www.routerlogin.com'
+  - '+.localhost.weixin.qq.com'
+  - '+.localhost.work.weixin.qq.com'

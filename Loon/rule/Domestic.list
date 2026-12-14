@@ -52,7 +52,6 @@ DOMAIN-SUFFIX,hailuoai.com
 DOMAIN-SUFFIX,happyhorse.cn
 DOMAIN-SUFFIX,happyshrimp.cn
 DOMAIN-SUFFIX,hi-butterfly.cn
-DOMAIN-SUFFIX,hunyuan.tencent.com
 DOMAIN-SUFFIX,instreet.com
 DOMAIN-SUFFIX,kakaxing.com
 DOMAIN-SUFFIX,kechuangai.com
@@ -89,7 +88,6 @@ DOMAIN-SUFFIX,obricclouddw.com
 DOMAIN-SUFFIX,oceancloudapi.com
 DOMAIN-SUFFIX,picpic-ai.cn
 DOMAIN-SUFFIX,pixeldance.com
-DOMAIN-SUFFIX,qianwen.aliyun.com
 DOMAIN-SUFFIX,qianwen.com
 DOMAIN-SUFFIX,qianwenai.com
 DOMAIN-SUFFIX,qwen.ai
@@ -109,7 +107,6 @@ DOMAIN-SUFFIX,sleeplesshorizon.cn
 DOMAIN-SUFFIX,tapnow.top
 DOMAIN-SUFFIX,tcwqqdy.guru
 DOMAIN-SUFFIX,tiangong.cn
-DOMAIN-SUFFIX,tongyi.aliyun.com
 DOMAIN-SUFFIX,tongyi.com
 DOMAIN-SUFFIX,trae.cn
 DOMAIN-SUFFIX,trae.com.cn
@@ -121,10 +118,7 @@ DOMAIN-SUFFIX,xiaomimimo.com
 DOMAIN-SUFFIX,xiezuocat.com
 DOMAIN-SUFFIX,xinghuo.xfyun.cn
 DOMAIN-SUFFIX,xingyeai.com
-DOMAIN-SUFFIX,yiyan.baidu.com
 DOMAIN-SUFFIX,yoma.cn
-DOMAIN-SUFFIX,yuanbao.tencent.com
-DOMAIN-SUFFIX,yuanqi.tencent.com
 DOMAIN-SUFFIX,yzsgo.com
 DOMAIN-SUFFIX,z.ai
 DOMAIN-SUFFIX,zhiexa.com
@@ -470,7 +464,6 @@ DOMAIN-SUFFIX,zmz002.com
 IP-CIDR,1.255.62.0/24,no-resolve
 DOMAIN-SUFFIX,gov.cn
 DOMAIN-SUFFIX,cn
-DOMAIN,p-aweme-im-img-sign.bytedance.net
 DOMAIN,v5-dy-o-abtest.zjcdn.com
 DOMAIN-SUFFIX,amemv.com
 DOMAIN-SUFFIX,byted-static.com
@@ -558,3 +551,7 @@ DOMAIN-SUFFIX,yangkeduo.com
 DOMAIN-SUFFIX,yuque.com
 DOMAIN-SUFFIX,raylink.live
 DOMAIN-SUFFIX,todesk.com
+DOMAIN-SUFFIX,chatterfly.cn
+DOMAIN-SUFFIX,chatterfly.tencent.com
+DOMAIN-SUFFIX,chatterflycdn.com
+DOMAIN-SUFFIX,workbuddy.host

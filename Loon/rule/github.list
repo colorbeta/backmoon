@@ -37,13 +37,8 @@ DOMAIN-SUFFIX,github.io
 DOMAIN-SUFFIX,github.career
 DOMAIN-SUFFIX,githubsupport.com
 DOMAIN-SUFFIX,octocaptcha.com
-DOMAIN,copilot-proxy.githubusercontent.com
-DOMAIN,copilot-telemetry-service.githubusercontent.com
-DOMAIN,copilot-telemetry.githubusercontent.com
-DOMAIN,copilot-workspace.githubnext.com
 DOMAIN,copilotprodattachments.blob.core.windows.net
 DOMAIN,github-api.arkoselabs.com
-DOMAIN,github-cloud.s3.amazonaws.com
 DOMAIN,github-production-release-asset-2e65be.s3.amazonaws.com
 DOMAIN,github-production-repository-file-5c1aeb.s3.amazonaws.com
 DOMAIN,github-production-repository-image-32fea6.s3.amazonaws.com
@@ -69,3 +64,4 @@ DOMAIN,productionresultssa6.blob.core.windows.net
 DOMAIN,productionresultssa7.blob.core.windows.net
 DOMAIN,productionresultssa8.blob.core.windows.net
 DOMAIN,productionresultssa9.blob.core.windows.net
+DOMAIN,production-copilot-host-westus.webpubsub.azure.com

@@ -1,7 +1,6 @@
 # Generated from ForeignMedia.yaml. Policy is assigned by the profile.
 # iOS exports omit process-name matching.
 host-suffix,googlevideo.com,LocalFly
-host-suffix,gvt1.com,LocalFly
 host-suffix,video.google.com,LocalFly
 host-suffix,youtu.be,LocalFly
 host-wildcard,youtube.??,LocalFly

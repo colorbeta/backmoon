@@ -1,3 +1,7 @@
 # Generated from Forbid.yaml. Policy is assigned by the profile.
 # iOS exports omit process-name matching.
-# host,play.googleapis.com,reject
+host-suffix,invalid,reject
+host,ipv6check-http.steamserver.net,reject
+host-suffix,mcdn.bilivideo.cn,reject
+host-suffix,events.data.microsoft.com,reject
+host,settings-win.data.microsoft.com,reject

@@ -52,7 +52,6 @@ host-suffix,hailuoai.com,direct
 host-suffix,happyhorse.cn,direct
 host-suffix,happyshrimp.cn,direct
 host-suffix,hi-butterfly.cn,direct
-host-suffix,hunyuan.tencent.com,direct
 host-suffix,instreet.com,direct
 host-suffix,kakaxing.com,direct
 host-suffix,kechuangai.com,direct
@@ -89,7 +88,6 @@ host-suffix,obricclouddw.com,direct
 host-suffix,oceancloudapi.com,direct
 host-suffix,picpic-ai.cn,direct
 host-suffix,pixeldance.com,direct
-host-suffix,qianwen.aliyun.com,direct
 host-suffix,qianwen.com,direct
 host-suffix,qianwenai.com,direct
 host-suffix,qwen.ai,direct
@@ -109,7 +107,6 @@ host-suffix,sleeplesshorizon.cn,direct
 host-suffix,tapnow.top,direct
 host-suffix,tcwqqdy.guru,direct
 host-suffix,tiangong.cn,direct
-host-suffix,tongyi.aliyun.com,direct
 host-suffix,tongyi.com,direct
 host-suffix,trae.cn,direct
 host-suffix,trae.com.cn,direct
@@ -121,10 +118,7 @@ host-suffix,xiaomimimo.com,direct
 host-suffix,xiezuocat.com,direct
 host-suffix,xinghuo.xfyun.cn,direct
 host-suffix,xingyeai.com,direct
-host-suffix,yiyan.baidu.com,direct
 host-suffix,yoma.cn,direct
-host-suffix,yuanbao.tencent.com,direct
-host-suffix,yuanqi.tencent.com,direct
 host-suffix,yzsgo.com,direct
 host-suffix,z.ai,direct
 host-suffix,zhiexa.com,direct
@@ -470,7 +464,6 @@ host-suffix,zmz002.com,direct
 ip-cidr,1.255.62.0/24,direct,no-resolve
 host-suffix,gov.cn,direct
 host-suffix,cn,direct
-host,p-aweme-im-img-sign.bytedance.net,direct
 host,v5-dy-o-abtest.zjcdn.com,direct
 host-suffix,amemv.com,direct
 host-suffix,byted-static.com,direct
@@ -558,3 +551,7 @@ host-suffix,yangkeduo.com,direct
 host-suffix,yuque.com,direct
 host-suffix,raylink.live,direct
 host-suffix,todesk.com,direct
+host-suffix,chatterfly.cn,direct
+host-suffix,chatterfly.tencent.com,direct
+host-suffix,chatterflycdn.com,direct
+host-suffix,workbuddy.host,direct
