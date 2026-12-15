@@ -55,3 +55,5 @@ host-suffix,epicgames.dev,direct
 host-suffix,eac-cdn.com,direct
 host-suffix,easyanticheat.net,direct
 host-suffix,ntp.ubuntu.com,direct
+host-suffix,wechatpay.com.hk,direct
+host-suffix,weixin.com,direct

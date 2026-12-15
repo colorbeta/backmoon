@@ -9,7 +9,8 @@
   domains (`easytier.cn`, `easytier.top`), `alphatip.top`, Epic Games
   download/CDN hosts (`epicgames.com`, `epicgamescdn.com`,
   `egdownload.fastly-edge.com`, `epicgames-download1.akamaized.net`,
-  `epicgames.dev`, `eac-cdn.com`, `easyanticheat.net`), and `ntp.ubuntu.com`.
+  `epicgames.dev`, `eac-cdn.com`, `easyanticheat.net`), `ntp.ubuntu.com`,
+  and WeChat international domains (`wechatpay.com.hk`, `weixin.com`).
   Microsoft updates are in MicroSoft.
 - `Forbid.yaml`: user-maintained deny rules before adblock (`invalid` TLD,
   `ipv6check-http.steamserver.net`, `mcdn.bilivideo.cn`, and Microsoft
@@ -64,7 +65,8 @@
   the complete dler Domestic rules, and the former DomesticExtra remainder.
   Exact duplicate rules are removed. Updated against dler Domestic,
   MetaCubeX category-bank-cn/category-ai-cn and v2fly category-bank-cn on
-  2026-11-19. The mixed collection uses classical YAML.
+  2026-11-19, plus WeChat / Tencent International overseas IPv4/IPv6 ranges
+  (AS132203, with `no-resolve`). The mixed collection uses classical YAML.
 - `DomesticIP.yaml`: independent mainland China IPv4/IPv6 ranges from
   MetaCubeX `geoip/cn` in plain `ipcidr` YAML format, available as MRS.
 - `ai.yaml`: merged locally maintained AI rules and MetaCubeX
