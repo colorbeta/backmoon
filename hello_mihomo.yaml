@@ -116,11 +116,11 @@ proxy-groups:
 - name: LocalFly
   icon: https://raw.githubusercontent.com/colorbeta/backmoon/test/icon/LocalFly.png
   type: select
-  proxies: [LocalFly-AUTO, Auto_TW, Auto_HK, Auto_JP, Auto_SG, Auto_US]
+  proxies: [LocalFly-AUTO, SelfFly, Auto_TW, Auto_HK, Auto_JP, Auto_SG, Auto_US]
 - name: ForeignFly
   icon: https://raw.githubusercontent.com/colorbeta/backmoon/test/icon/ForeignFly.png
   type: select
-  proxies: [ForeignFly-AUTO, Auto_SG, Auto_JP, Auto_US]
+  proxies: [ForeignFly-AUTO, SelfFly, Auto_SG, Auto_JP, Auto_US]
 - name: LocalFly-AUTO
   icon: https://raw.githubusercontent.com/colorbeta/backmoon/test/icon/Auto.png
   type: url-test
@@ -140,6 +140,16 @@ proxy-groups:
   proxies: [Auto_SG, Auto_JP, Auto_US]
   url: https://www.gstatic.com/generate_204
   interval: 180
+  lazy: false
+- name: SelfFly
+  icon: https://raw.githubusercontent.com/colorbeta/backmoon/test/icon/Auto.png
+  type: url-test
+  use:
+  - Airport
+  filter: '(?i)(^|[^a-z])Self([^a-z]|$)'
+  url: https://www.gstatic.com/generate_204
+  interval: 180
+  tolerance: 50
   lazy: false
 - name: Auto_HK
   icon: https://raw.githubusercontent.com/colorbeta/backmoon/test/icon/HongKong.png
