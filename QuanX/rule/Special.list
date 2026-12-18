@@ -48,6 +48,12 @@ host-suffix,cfargotunnel.com,direct
 host-suffix,t3coderelay.com,direct
 host-suffix,oracle.com,direct
 host-suffix,epicgames.com,direct
+host-suffix,siemens.com,direct
+host-suffix,siemens.com.cn,direct
+host-suffix,siemens.cn,direct
+host-suffix,siemens.de,direct
+host-suffix,siemens.net,direct
+host-suffix,siemens.io,direct
 host-suffix,epicgamescdn.com,direct
 host-suffix,egdownload.fastly-edge.com,direct
 host,epicgames-download1.akamaized.net,direct
