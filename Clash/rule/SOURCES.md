@@ -15,7 +15,9 @@
 - `Forbid.yaml`: user-maintained deny rules before adblock (`invalid` TLD,
   `ipv6check-http.steamserver.net`, `mcdn.bilivideo.cn`, and Microsoft
   telemetry `events.data.microsoft.com` / `settings-win.data.microsoft.com`).
-- `steam_cn.yaml`: mainland Steam download/CDN hosts (broad `steamserver.net`
+- `steam_cn.yaml`: Steam game download CDNs (including `+.steamcontent.com`,
+  `+.queniuqe.com`, `+.dl.steam.ksyna.com`, `+.steampipe.steamcontent.tnkjmec.com`,
+  and `steampipe*.akamaized.net`) and mainland Steam hosts (broad `steamserver.net`
   was removed so overseas CM servers and IPv6 probes are not forced direct).
 - `MicroSoft.yaml`: Microsoft/OneDrive domain rules extracted from Technology,
   Microsoft update/connectivity domains moved from Special, and Microsoft login
