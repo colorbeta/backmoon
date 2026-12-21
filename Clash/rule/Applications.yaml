@@ -105,3 +105,5 @@ payload:
   - PROCESS-NAME,xdman.exe
   - PROCESS-NAME,GameViewer.exe
   - PROCESS-NAME,GameViewerServer.exe
+  - PROCESS-NAME,WeChatAppEx
+  - PROCESS-NAME,WeChatAppEx.exe

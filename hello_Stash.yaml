@@ -219,8 +219,8 @@ rules:
 - RULE-SET,Domestic,DIRECT
 - RULE-SET,DomesticCN,DIRECT
 - RULE-SET,Technology,LocalFly
-- RULE-SET,DomesticIP,DIRECT,no-resolve
-- GEOIP,CN,DIRECT,no-resolve
+- RULE-SET,DomesticIP,DIRECT
+- GEOIP,CN,DIRECT
 - MATCH,LocalFly
 rule-providers:
   MicroSoft:

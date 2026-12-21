@@ -1,4 +1,4 @@
-# FlClash Windows / Android template
+# FlClash Windows / Desktop template
 # TUN and DNS hijack are enabled to reduce system DNS bypass. Replace subscription URL before use.
 mixed-port: 7890
 allow-lan: false
@@ -201,6 +201,10 @@ rules:
 - RULE-SET,GoogleDomain,ForeignFly
 - RULE-SET,GoogleIP,ForeignFly,no-resolve
 - RULE-SET,ai,ForeignFly
+- PROCESS-NAME,Claude.exe,ForeignFly
+- PROCESS-NAME,ChatGPT.exe,ForeignFly
+- PROCESS-NAME,Cursor.exe,ForeignFly
+- PROCESS-NAME,Antigravity.exe,ForeignFly
 - RULE-SET,MicroSoft,MicroSoft
 - RULE-SET,Telegram,LocalFly
 - RULE-SET,Steam,LocalFly

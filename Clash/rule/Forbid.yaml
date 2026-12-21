@@ -1,6 +1,7 @@
 payload:
   # User-maintained deny rules. Referenced before advertising providers.
   # - DOMAIN,play.googleapis.com
+  - IP-CIDR,0.0.0.0/32,no-resolve
   - DOMAIN-SUFFIX,invalid
   - DOMAIN,ipv6check-http.steamserver.net
   - DOMAIN-SUFFIX,mcdn.bilivideo.cn

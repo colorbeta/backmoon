@@ -201,6 +201,9 @@ rules:
 - RULE-SET,GoogleDomain,ForeignFly
 - RULE-SET,GoogleIP,ForeignFly,no-resolve
 - RULE-SET,ai,ForeignFly
+- PROCESS-NAME,claude-desktop,ForeignFly
+- PROCESS-NAME,cursor,ForeignFly
+- PROCESS-NAME,antigravity,ForeignFly
 - RULE-SET,MicroSoft,MicroSoft
 - RULE-SET,Telegram,LocalFly
 - RULE-SET,Steam,LocalFly
