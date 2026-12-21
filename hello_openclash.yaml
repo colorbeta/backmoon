@@ -54,6 +54,7 @@ dns:
   - '*.ntp.org.cn'
   - time.*.gov
   - time.*.edu.cn
+  - account.xiaomi.com
   respect-rules: true
   proxy-server-nameserver:
   - https://dns.alidns.com/dns-query
@@ -62,30 +63,12 @@ dns:
   - https://dns.alidns.com/dns-query
   - https://223.6.6.6/dns-query
   nameserver-policy:
-    "rule-set:Special,Private":
+    "rule-set:Special,Private,SteamCN,DomesticCN,MicroSoft":
     - https://dns.alidns.com/dns-query#DIRECT
     - https://223.6.6.6/dns-query#DIRECT
-    "rule-set:SteamCN,DomesticMedia":
-    - https://dns.alidns.com/dns-query#DIRECT
-    - https://223.6.6.6/dns-query#DIRECT
-    "rule-set:ai":
+    "rule-set:ai,GoogleDomain":
     - https://1.1.1.1/dns-query#ForeignFly
     - https://8.8.8.8/dns-query#ForeignFly
-    "rule-set:ForeignMedia,GitHub,Telegram,Steam,apple,tiktok":
-    - https://1.1.1.1/dns-query#LocalFly
-    - https://8.8.8.8/dns-query#LocalFly
-    "rule-set:GoogleDomain":
-    - https://1.1.1.1/dns-query#ForeignFly
-    - https://8.8.8.8/dns-query#ForeignFly
-    "rule-set:Domestic":
-    - https://dns.alidns.com/dns-query#DIRECT
-    - https://223.6.6.6/dns-query#DIRECT
-    "rule-set:MicroSoft":
-    - https://dns.alidns.com/dns-query#DIRECT
-    - https://223.6.6.6/dns-query#DIRECT
-    "rule-set:Technology":
-    - https://1.1.1.1/dns-query#LocalFly
-    - https://8.8.8.8/dns-query#LocalFly
 proxy-providers:
   Airport:
     type: http
@@ -135,6 +118,7 @@ proxy-groups:
   type: url-test
   use:
   - Airport
+  exclude-filter: '(?i)-xp-'
   filter: '(?i)(^|[^a-z])Self([^a-z]|$)'
   url: https://www.gstatic.com/generate_204
   interval: 180
@@ -211,6 +195,7 @@ rules:
 - RULE-SET,apple,LocalFly
 - RULE-SET,tiktok,LocalFly
 - RULE-SET,Domestic,DIRECT
+- RULE-SET,DomesticCN,DIRECT
 - RULE-SET,Technology,LocalFly
 - RULE-SET,DomesticIP,DIRECT,no-resolve
 - GEOIP,CN,DIRECT,no-resolve
@@ -340,6 +325,13 @@ rule-providers:
     behavior: classical
     url: https://raw.githubusercontent.com/colorbeta/backmoon/test/Clash/rule/Domestic.yaml
     path: ./Clash/rule/Domestic.yaml
+    interval: 86400
+  DomesticCN:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/cn.mrs
+    path: ./Clash/mrs/DomesticCN.mrs
     interval: 86400
   DomesticIP:
     type: http

@@ -262,10 +262,5 @@ DOMAIN-SUFFIX,b.akamaiedge.net
 DOMAIN-KEYWORD,paypal
 DOMAIN-SUFFIX,paypal.com
 DOMAIN-SUFFIX,paypalobjects.com
-DOMAIN-SUFFIX,legra.ph
 DOMAIN-KEYWORD,telegram
-IP-CIDR,5.28.195.1/32,no-resolve
-IP-CIDR,5.28.195.2/32,no-resolve
-IP-CIDR,139.59.210.98/32,no-resolve
-IP-CIDR,196.55.216.167/32,no-resolve
 DOMAIN-SUFFIX,img-s-msn-com.akamaized.net

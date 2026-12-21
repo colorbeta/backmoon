@@ -2,6 +2,8 @@ payload:
   # Merged domestic AI, banks, direct exceptions, and dler Domestic rules.
   - DOMAIN-SUFFIX,ai-indeed.com
   - DOMAIN-SUFFIX,aispeech.com
+  - DOMAIN-SUFFIX,appmiaoda.com
+  - DOMAIN-SUFFIX,tabbit.com
   - DOMAIN-SUFFIX,antafu.com
   - DOMAIN-SUFFIX,antaq.com
   - DOMAIN-SUFFIX,aorizon.cn
@@ -183,10 +185,7 @@ payload:
   - DOMAIN-SUFFIX,cdrcbank.com
   - DOMAIN-SUFFIX,95508.com
   - DOMAIN-SUFFIX,ibangbank.com
-  - DOMAIN-SUFFIX,chinaunionpay.com
-  - DOMAIN-SUFFIX,chinaunionpay.net
   - DOMAIN-SUFFIX,bocd.com.cn
-  - DOMAIN-SUFFIX,chinaunionpay.com.cn
   - DOMAIN-SUFFIX,abchina.com.cn
   - DOMAIN-SUFFIX,boc.cn
   - DOMAIN-SUFFIX,citicbank.com
@@ -349,7 +348,6 @@ payload:
   - DOMAIN-SUFFIX,mi.com
   - DOMAIN-SUFFIX,miaopai.com
   - DOMAIN-SUFFIX,miui.com
-  - DOMAIN-SUFFIX,miwifi.com
   - DOMAIN-SUFFIX,mob.com
   - DOMAIN-SUFFIX,moji.com
   - DOMAIN-SUFFIX,moke.com
@@ -362,11 +360,8 @@ payload:
   - DOMAIN-SUFFIX,nuomi.com
   - DOMAIN-SUFFIX,ourbits.club
   - DOMAIN-SUFFIX,ourdvs.com
-  - DOMAIN-SUFFIX,passthepopcorn.me
   - DOMAIN-SUFFIX,pgyer.com
   - DOMAIN-SUFFIX,pniao.com
-  - DOMAIN-SUFFIX,privatehd.to
-  - DOMAIN-SUFFIX,qbox.me
   - DOMAIN-SUFFIX,qcloud.com
   - DOMAIN-SUFFIX,qdaily.com
   - DOMAIN-SUFFIX,qdmm.com
@@ -382,8 +377,6 @@ payload:
   - DOMAIN-SUFFIX,qq.net
   - DOMAIN-SUFFIX,qqmail.com
   - DOMAIN-SUFFIX,qqurl.com
-  - DOMAIN-SUFFIX,rarbg.to
-  - DOMAIN-SUFFIX,redacted.ch
   - DOMAIN-SUFFIX,rrmj.tv
   - DOMAIN-SUFFIX,ruguoapp.com
   - DOMAIN-SUFFIX,servicewechat.com
@@ -397,7 +390,6 @@ payload:
   - DOMAIN-SUFFIX,sogou.com
   - DOMAIN-SUFFIX,sogoucdn.com
   - DOMAIN-SUFFIX,sohu.com
-  - DOMAIN-SUFFIX,soku.com
   - DOMAIN-SUFFIX,soso.com
   - DOMAIN-SUFFIX,sspai.com
   - DOMAIN-SUFFIX,startssl.com
@@ -412,9 +404,6 @@ payload:
   - DOMAIN-SUFFIX,tietuku.com
   - DOMAIN-SUFFIX,tmall.com
   - DOMAIN-SUFFIX,tmzvps.com
-  - DOMAIN-SUFFIX,totheglory.im
-  - DOMAIN-SUFFIX,trello.com
-  - DOMAIN-SUFFIX,trellocdn.com
   - DOMAIN-SUFFIX,ttmeiju.com
   - DOMAIN-SUFFIX,tudou.com
   - DOMAIN-SUFFIX,udache.com
@@ -437,6 +426,7 @@ payload:
   - DOMAIN-SUFFIX,xdrig.com
   - DOMAIN-SUFFIX,xhostfire.com
   - DOMAIN-SUFFIX,xhscdn.com
+  - DOMAIN-SUFFIX,xhscdn.net
   - DOMAIN-SUFFIX,xiaohongshu.com
   - DOMAIN-SUFFIX,xiaojukeji.com
   - DOMAIN-SUFFIX,xiaomi.com
@@ -451,7 +441,6 @@ payload:
   - DOMAIN-SUFFIX,yhd.com
   - DOMAIN-SUFFIX,yinxiang.com
   - DOMAIN-SUFFIX,yixia.com
-  - DOMAIN-SUFFIX,ykimg.com
   - DOMAIN-SUFFIX,youdao.com
   - DOMAIN-SUFFIX,ysepay.cn
   - DOMAIN-SUFFIX,ysepay.com
@@ -463,7 +452,6 @@ payload:
   - DOMAIN-SUFFIX,zimuzu.tv
   - DOMAIN-SUFFIX,zmz002.com
   - IP-CIDR,1.255.62.0/24,no-resolve
-  - DOMAIN-SUFFIX,gov.cn
   - DOMAIN-SUFFIX,cn
   - DOMAIN,v5-dy-o-abtest.zjcdn.com
   - DOMAIN-SUFFIX,amemv.com
@@ -524,7 +512,6 @@ payload:
   - DOMAIN-SUFFIX,volces.com
   - DOMAIN-SUFFIX,123pan.com
   - DOMAIN-SUFFIX,aiqicha.com
-  - DOMAIN-SUFFIX,broadcasthe.net
   - DOMAIN-SUFFIX,dingtalk.com
   - DOMAIN-SUFFIX,dingtalk.net
   - DOMAIN-SUFFIX,dingtalkapps.com

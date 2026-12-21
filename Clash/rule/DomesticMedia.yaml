@@ -49,6 +49,7 @@ payload:
 - DOMAIN-SUFFIX,music.163.com
 - DOMAIN-SUFFIX,music.126.net
 - DOMAIN-SUFFIX,v.smtcdns.com
+- DOMAIN-SUFFIX,v.smtcdns.net
 - DOMAIN-SUFFIX,vv.video.qq.com
 - DOMAIN-SUFFIX,soku.com
 - DOMAIN-SUFFIX,youku.com

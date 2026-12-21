@@ -2,7 +2,7 @@
 # iOS exports omit process-name matching.
 DOMAIN-SUFFIX,csgo.com.cn
 DOMAIN-SUFFIX,csgo.wmsj.cn
-DOMAIN-SUFFIX,dl.steam.clngaa.com
+DOMAIN-SUFFIX,clngaa.com
 DOMAIN-SUFFIX,dl.steam.ksyna.com
 DOMAIN-SUFFIX,dota2.com.cn
 DOMAIN-SUFFIX,dota2.wmsj.cn
@@ -23,3 +23,13 @@ DOMAIN,steampipe-kr.akamaized.net
 DOMAIN,steampipe-partner.akamaized.net
 DOMAIN,steampipe.akamaized.net
 DOMAIN,xz.pphimalayanrt.com
+DOMAIN-SUFFIX,smogfly.com
+DOMAIN,dl.file.cyngaa.com
+DOMAIN,xz.hzywinf.com
+DOMAIN,xz.sycontroller.com
+DOMAIN,trts.baishancdnx.cn
+DOMAIN,steamusercontent-a.akamaihd.net
+DOMAIN,edge.steam-dns.top.comcast.net
+DOMAIN,steam.eca.qtlglb.com
+DOMAIN,steam.naeu.qtlglb.com
+DOMAIN,steam.ru.qtlglb.com

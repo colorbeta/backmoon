@@ -2,7 +2,7 @@
 # iOS exports omit process-name matching.
 host-suffix,csgo.com.cn,direct
 host-suffix,csgo.wmsj.cn,direct
-host-suffix,dl.steam.clngaa.com,direct
+host-suffix,clngaa.com,direct
 host-suffix,dl.steam.ksyna.com,direct
 host-suffix,dota2.com.cn,direct
 host-suffix,dota2.wmsj.cn,direct
@@ -23,3 +23,13 @@ host,steampipe-kr.akamaized.net,direct
 host,steampipe-partner.akamaized.net,direct
 host,steampipe.akamaized.net,direct
 host,xz.pphimalayanrt.com,direct
+host-suffix,smogfly.com,direct
+host,dl.file.cyngaa.com,direct
+host,xz.hzywinf.com,direct
+host,xz.sycontroller.com,direct
+host,trts.baishancdnx.cn,direct
+host,steamusercontent-a.akamaihd.net,direct
+host,edge.steam-dns.top.comcast.net,direct
+host,steam.eca.qtlglb.com,direct
+host,steam.naeu.qtlglb.com,direct
+host,steam.ru.qtlglb.com,direct

@@ -298,8 +298,8 @@ host-suffix,beth.games,MicroSoft
 host-suffix,bethesda.net,MicroSoft
 host-suffix,bethesdagamestudios.com,MicroSoft
 host-suffix,bethsoft.com,MicroSoft
-host-suffix,Applicationinsights.io,MicroSoft
-host-suffix,Applicationinsights.net,MicroSoft
+host-suffix,applicationinsights.io,MicroSoft
+host-suffix,applicationinsights.net,MicroSoft
 host-suffix,aadrm.com,MicroSoft
 host-suffix,acompli.net,MicroSoft
 host-suffix,aka.ms,MicroSoft
@@ -350,7 +350,6 @@ host-suffix,ie11.com,MicroSoft
 host-suffix,ie8.co,MicroSoft
 host-suffix,ie9.com,MicroSoft
 host-suffix,imaginecup.pl,MicroSoft
-host-suffix,img-prod-cms-rt-microsoft-com,MicroSoft
 host-suffix,ingads.com,MicroSoft
 host-suffix,internetexplorer.co,MicroSoft
 host-suffix,internetexplorer.com,MicroSoft
@@ -576,3 +575,5 @@ host-suffix,copilot.microsoft.com,MicroSoft
 host,dcg.microsoft.com,MicroSoft
 host-suffix,msftncsi.com,MicroSoft
 host-suffix,microsoftonline.cn,MicroSoft
+host,edgestatic.azureedge.net,MicroSoft
+host,edge-consumer-static.azureedge.net,MicroSoft

@@ -2,6 +2,8 @@
 # iOS exports omit process-name matching.
 host-suffix,ai-indeed.com,direct
 host-suffix,aispeech.com,direct
+host-suffix,appmiaoda.com,direct
+host-suffix,tabbit.com,direct
 host-suffix,antafu.com,direct
 host-suffix,antaq.com,direct
 host-suffix,aorizon.cn,direct
@@ -348,7 +350,6 @@ host-suffix,metatrader5.com,direct
 host-suffix,mi.com,direct
 host-suffix,miaopai.com,direct
 host-suffix,miui.com,direct
-host-suffix,miwifi.com,direct
 host-suffix,mob.com,direct
 host-suffix,moji.com,direct
 host-suffix,moke.com,direct
@@ -361,11 +362,8 @@ host-suffix,ngabbs.com,direct
 host-suffix,nuomi.com,direct
 host-suffix,ourbits.club,direct
 host-suffix,ourdvs.com,direct
-host-suffix,passthepopcorn.me,direct
 host-suffix,pgyer.com,direct
 host-suffix,pniao.com,direct
-host-suffix,privatehd.to,direct
-host-suffix,qbox.me,direct
 host-suffix,qcloud.com,direct
 host-suffix,qdaily.com,direct
 host-suffix,qdmm.com,direct
@@ -381,8 +379,6 @@ host-suffix,qq.com,direct
 host-suffix,qq.net,direct
 host-suffix,qqmail.com,direct
 host-suffix,qqurl.com,direct
-host-suffix,rarbg.to,direct
-host-suffix,redacted.ch,direct
 host-suffix,rrmj.tv,direct
 host-suffix,ruguoapp.com,direct
 host-suffix,servicewechat.com,direct
@@ -396,7 +392,6 @@ host-suffix,so.com,direct
 host-suffix,sogou.com,direct
 host-suffix,sogoucdn.com,direct
 host-suffix,sohu.com,direct
-host-suffix,soku.com,direct
 host-suffix,soso.com,direct
 host-suffix,sspai.com,direct
 host-suffix,startssl.com,direct
@@ -411,9 +406,6 @@ host-suffix,tenpay.com,direct
 host-suffix,tietuku.com,direct
 host-suffix,tmall.com,direct
 host-suffix,tmzvps.com,direct
-host-suffix,totheglory.im,direct
-host-suffix,trello.com,direct
-host-suffix,trellocdn.com,direct
 host-suffix,ttmeiju.com,direct
 host-suffix,tudou.com,direct
 host-suffix,udache.com,direct
@@ -436,6 +428,7 @@ host-suffix,wkcdn.com,direct
 host-suffix,xdrig.com,direct
 host-suffix,xhostfire.com,direct
 host-suffix,xhscdn.com,direct
+host-suffix,xhscdn.net,direct
 host-suffix,xiaohongshu.com,direct
 host-suffix,xiaojukeji.com,direct
 host-suffix,xiaomi.com,direct
@@ -450,7 +443,6 @@ host-suffix,yeepay.com,direct
 host-suffix,yhd.com,direct
 host-suffix,yinxiang.com,direct
 host-suffix,yixia.com,direct
-host-suffix,ykimg.com,direct
 host-suffix,youdao.com,direct
 host-suffix,ysepay.cn,direct
 host-suffix,ysepay.com,direct
@@ -462,7 +454,6 @@ host-suffix,zhimg.com,direct
 host-suffix,zimuzu.tv,direct
 host-suffix,zmz002.com,direct
 ip-cidr,1.255.62.0/24,direct,no-resolve
-host-suffix,gov.cn,direct
 host-suffix,cn,direct
 host,v5-dy-o-abtest.zjcdn.com,direct
 host-suffix,amemv.com,direct
@@ -523,7 +514,6 @@ host-suffix,volcengineapi.com,direct
 host-suffix,volces.com,direct
 host-suffix,123pan.com,direct
 host-suffix,aiqicha.com,direct
-host-suffix,broadcasthe.net,direct
 host-suffix,dingtalk.com,direct
 host-suffix,dingtalk.net,direct
 host-suffix,dingtalkapps.com,direct

@@ -3,5 +3,6 @@
 host-suffix,invalid,reject
 host,ipv6check-http.steamserver.net,reject
 host-suffix,mcdn.bilivideo.cn,reject
+host-suffix,edge.mountaintoys.cn,reject
 host-suffix,events.data.microsoft.com,reject
 host,settings-win.data.microsoft.com,reject

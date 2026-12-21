@@ -253,8 +253,8 @@ payload:
 - DOMAIN-SUFFIX,bethesda.net
 - DOMAIN-SUFFIX,bethesdagamestudios.com
 - DOMAIN-SUFFIX,bethsoft.com
-- DOMAIN-SUFFIX,Applicationinsights.io
-- DOMAIN-SUFFIX,Applicationinsights.net
+- DOMAIN-SUFFIX,applicationinsights.io
+- DOMAIN-SUFFIX,applicationinsights.net
 - DOMAIN-SUFFIX,aadrm.com
 - DOMAIN-SUFFIX,acompli.net
 - DOMAIN-SUFFIX,aka.ms
@@ -301,7 +301,6 @@ payload:
 - DOMAIN-SUFFIX,ie8.co
 - DOMAIN-SUFFIX,ie9.com
 - DOMAIN-SUFFIX,imaginecup.pl
-- DOMAIN-SUFFIX,img-prod-cms-rt-microsoft-com
 - DOMAIN-SUFFIX,ingads.com
 - DOMAIN-SUFFIX,internetexplorer.co
 - DOMAIN-SUFFIX,internetexplorer.com
@@ -486,3 +485,5 @@ payload:
 - DOMAIN,dcg.microsoft.com
 - DOMAIN-SUFFIX,msftncsi.com
 - DOMAIN-SUFFIX,microsoftonline.cn
+- DOMAIN,edgestatic.azureedge.net
+- DOMAIN,edge-consumer-static.azureedge.net

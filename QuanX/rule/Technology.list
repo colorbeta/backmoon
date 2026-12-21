@@ -262,10 +262,5 @@ host-suffix,b.akamaiedge.net,LocalFly
 host-keyword,paypal,LocalFly
 host-suffix,paypal.com,LocalFly
 host-suffix,paypalobjects.com,LocalFly
-host-suffix,legra.ph,LocalFly
 host-keyword,telegram,LocalFly
-ip-cidr,5.28.195.1/32,LocalFly,no-resolve
-ip-cidr,5.28.195.2/32,LocalFly,no-resolve
-ip-cidr,139.59.210.98/32,LocalFly,no-resolve
-ip-cidr,196.55.216.167/32,LocalFly,no-resolve
 host-suffix,img-s-msn-com.akamaized.net,LocalFly
