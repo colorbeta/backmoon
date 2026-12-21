@@ -39,7 +39,6 @@ host-suffix,mzstatic.com,direct
 host-suffix,alidns.com,direct
 host-suffix,doh.pub,direct
 host-suffix,dns.pub,direct
-host-suffix,alphatip.top,direct
 host-suffix,easytier.cn,direct
 host-suffix,easytier.top,direct
 host,fwa.lifesizecloud.com,direct
