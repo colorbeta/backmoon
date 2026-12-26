@@ -31,7 +31,7 @@
 - T3 Connect tunnel compatibility: argotunnel.com, cfargotunnel.com and
   t3coderelay.com use Special/DIRECT. The profiles also exclude their root
   names and/or subdomains from Fake IP using each client's supported form:
-  YAML fake-ip-filter, Loon real-ip, QuanX dns_exclusion_list. No global
+  YAML fake-ip-filter or Loon real-ip. No global
   Fake-IP disable, process-wide bypass or broad Cloudflare DIRECT rule was added.
   Reference: https://linux.do/t/topic/3206018 (community troubleshooting report,
   not a guarantee that Fake IP is always incompatible with cloudflared).
@@ -94,7 +94,7 @@ Mixed domain/IP/keyword collections remain YAML.
 ## Platform Layout And Priority
 
 Forbid.yaml is a user-maintained classical deny ruleset before advertising.
-YAML profiles use RULE-SET,Forbid,REJECT; native Loon/QuanX lists are exported
+YAML profiles use RULE-SET,Forbid,REJECT; native Loon lists are exported
 with the same REJECT policy. No forbid proxy group or hard-coded inline deny
 is needed. The former `play.googleapis.com` entry is currently commented out
 in Forbid and explicitly routed under `google.yaml` (`ForeignFly`). Add future
@@ -130,11 +130,13 @@ TCP/UDP 1053 while preserving encrypted DNS policies. Keep TUN enabled
 for system DNS capture; programs explicitly querying 127.0.0.1:1053 must
 not rely on that removed listener. OpenClash/server listeners are unchanged.
 
-Root hello_* profiles reference Clash/rule (canonical YAML, also for Stash),
-Clash/mrs (binary exports), Loon/rule and QuanX/rule (native lists).
-Loon/module contains the loopback plugin, QuanX/script the fixed parser;
-icon remains shared. Private profiles and experimental modules stay outside
-the Git repository in mylocal and are never published.
+Root hello_* profiles are generated from `src/base.yaml` + `src/targets/*.yaml`
+via `scripts/build.py` and reference Clash/rule (canonical YAML, also for Stash),
+Clash/mrs (binary exports), and Loon/rule (native lists).
+`substore/profiles.json` and `substore/render.js` provide the matching
+placeholder-based templates for Sub-Store dynamic multi-client serving.
+Loon/module contains the loopback plugin; icon remains shared. Private profiles
+and experimental modules stay outside the Git repository and are never published.
 
 Forbid precedes LAN, then ads, Special and application-direct rules, followed
 by dedicated services and finally
@@ -145,64 +147,30 @@ maintained mainland ByteDance domains use Domestic/DIRECT. Ads still block
 before generic domestic domains. Global TikTok/CDNs such as byteoversea.com,
 ipstatp.com and sgpstatp.com remain separate overseas rules.
 
-## Loon and Quantumult X
+## Loon
 
 - `hello_Loon.conf` uses Loon's native `Remote Proxy`, `Remote Filter`,
   `Proxy Group`, and `Remote Rule` sections. Use Loon 3.5.3 build 1008+.
-- `hello_QuantumultX.conf` uses native `server_remote`, `server_local`,
-  `policy`, and `filter_remote` sections. Enabled device reflection requires
-  QX 1.9.0 build 952+ or a compatible later release.
-- `Loon/rule/*.list` and `QuanX/rule/*.list` are generated from the YAML sources. Finite
+- `Loon/rule/*.list` are generated from the YAML sources. Finite
   domain regexes expand into explicit suffixes. The YouTube country pattern
   uses native domain wildcards. Process-name rules are omitted from these
-  mobile exports. All `IP-CIDR` / `IP-CIDR6` entries in `Loon/rule/*.list` and
-  `QuanX/rule/*.list` retain `,no-resolve` to prevent local DNS leaks during
-  rule evaluation.
-- Loon node resources must use its native node-list format. QX enables
-  KOP-XIAO's resource parser for node subscriptions. Its #cert=1 resource
-  fragment forces TLS certificate verification during node conversion;
-  do not use cert=-1 to work around certificate errors. The parser is
-  third-party code that can access subscription contents. Profiles now use
-  the manually maintained, hardened snapshot in script/resource-parser.js;
-  dynamic sfilter/srename execution is disabled. See script/README.md.
-  This is separate from the empty rewrite/task sections.
-  The private Edge QX resource follows the working attachment's base URL,
-  without target=quanx; conversion occurs in the client.
+  mobile exports. All `IP-CIDR` / `IP-CIDR6` entries in `Loon/rule/*.list`
+  retain `,no-resolve` to prevent local DNS leaks during rule evaluation.
+- Loon node resources must use its native node-list format.
   Replace the example URLs and enable the resources before connecting.
-  For an existing Airport/edgetunnel resource, retain its tag to preserve
-  group references. With a third Loon resource, also add its alias to the
-  Remote Filter definitions. QX regional groups filter all node tags.
+  With a third Loon resource, also add its alias to the Remote Filter
+  definitions.
 - Region names must contain recognizable HK/TW/JP/SG/US or country names.
   Regional checks use 600 seconds and an 80 ms latency tolerance.
 - Loon ForeignFly-AUTO uses Auto_SG, Auto_JP, Auto_US in fallback order.
   Regions use latency selection with switching tolerance; the outer group
   controls country priority. Native behavior still requires device testing.
-- QX ForeignFly defaults to Auto_SG with Auto_JP/Auto_US available manually.
-  Cross-region priority automation is not implemented by this native
-  template. This avoids assuming nested automatic-policy behavior.
-- QX server_check_url uses HTTP, matching the official sample and avoiding
-  the malformed-server-check-URL import error seen with HTTPS probes.
-  This probe setting does not change HTTPS DNS or application traffic.
-- QX retains all 12 section headers from the official sample, including
-  rewrite_remote, rewrite_local, task_local, http_backend, and mitm even
-  when unused. The local validator compares the complete section schema
-  with a downloaded official sample and checks each missing-header case.
-- Reviewed https://ddgksf2013.top/Profile/QuantumultX.conf for native
-  resource layout, the profile icon, and domestic login DNS exclusions.
-  Existing LocalFly/ForeignFly routing, 600-second checks, 217heidai Lite,
-  and encrypted DNS remain in place. No reference nodes, paid-feature
-  rewrites, TLS interception, blanket UDP 443 blocking, CDN DNS aliases,
-  or plaintext DNS servers were imported. Certificate validation is not
-  skipped; rewrite/task/backend sections are intentionally empty.
-- Both clients configure native encrypted DNS and their VPN interfaces.
-  Loon uses IPv4-only mode; QX disables AAAA answers with no-ipv6 and uses
-  no-system and remote resolution for proxy traffic.
+- Loon configures native encrypted DNS, VPN interface, and IPv4-only mode.
   Loon can fall back to ordinary DNS by default: disable that fallback in
   the app's DNS server settings (https://nsloon.app/docs/DNS/).
-  Neither profile claims Mihomo's DNS proxy-fragment behavior. Validate DNS
-  on the device. Optional STUN blocking is disabled for voice/video use.
-- Lite adblocking references 217heidai's native Loon/QX rules directly.
-- Private copies in mylocal contain the existing Oracle nodes and private
+  Validate DNS on the device. Optional STUN blocking is disabled for voice/video use.
+- Lite adblocking references 217heidai's native Loon rules directly.
+- Private copies outside Git contain the existing Oracle nodes and private
   URLs. Native Reality syntax has no copied Mihomo-specific
   support-x25519mlkem768 setting; key-exchange behavior requires client and
   server verification. Never publish these private copies.
@@ -213,7 +181,6 @@ ipstatp.com and sgpstatp.com remain separate overseas rules.
 
 - https://github.com/Loon0x00/LoonExampleConfig/blob/master/example2.lcf
 - https://github.com/Loon0x00/LoonExampleConfig/blob/master/Nodes/ExampleNodes.list
-- https://github.com/crossutility/Quantumult-X/blob/master/sample.conf
 
 ### Upstream repositories
 

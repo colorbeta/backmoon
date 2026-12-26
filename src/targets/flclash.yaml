@@ -1,0 +1,18 @@
+name: flclash
+format: mihomo
+output: hello_FlClash.yaml
+header:
+  - '# FlClash Windows / Desktop template'
+  - '# TUN and DNS hijack are enabled to reduce system DNS bypass. Replace subscription URL before use.'
+rules_comment: '# Manual deny, LAN, ads, Special/application direct, services and final fallback.'
+dns_listen: null
+dns_listen_comment: '# TUN handles DNS internally; no standalone TCP/UDP listener is needed.'
+fake_ip_filter_extra:
+  - account.xiaomi.com
+include_applications: true
+bottom_no_resolve: true
+process_names:
+  - Claude.exe
+  - ChatGPT.exe
+  - Cursor.exe
+  - Antigravity.exe

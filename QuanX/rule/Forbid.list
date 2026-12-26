@@ -1,9 +1,0 @@
-# Generated from Forbid.yaml. Policy is assigned by the profile.
-# iOS exports omit process-name matching.
-ip-cidr,0.0.0.0/32,reject,no-resolve
-host-suffix,invalid,reject
-host,ipv6check-http.steamserver.net,reject
-host-suffix,mcdn.bilivideo.cn,reject
-host-suffix,edge.mountaintoys.cn,reject
-host-suffix,events.data.microsoft.com,reject
-host,settings-win.data.microsoft.com,reject

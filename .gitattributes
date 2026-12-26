@@ -4,5 +4,3 @@
 *.list text eol=lf
 *.js text eol=lf
 *.lpx text eol=lf
-# Preserve vendor formatting to keep the reviewed snapshot easy to compare.
-QuanX/script/resource-parser.js -whitespace

@@ -15,6 +15,9 @@ cross-client compatibility, including Stash's documented PNG support.
 | Auto_JP | `Japan.svg`, `Japan.png` | `flag/Japan.svg` |
 | Auto_SG | `Singapore.svg`, `Singapore.png` | `flag/Singapore.svg` |
 | Auto_US | `UnitedStates.svg`, `UnitedStates.png` | `flag/United_States.svg` |
+| MicroSoft | `MicroSoft.svg`, `MicroSoft.png` | `common/Microsoft.svg` |
+| TikTok | `TikTok.svg`, `TikTok.png` | `common/TikTok.svg` |
+| YouTube | `YouTube.svg`, `YouTube.png` | `common/YouTube.svg` |
 
 Templates reference PNGs from this repository's `test/icon/` raw URLs.
 The client or dashboard renders these images. CLI-only Mihomo does not

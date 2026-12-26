@@ -17,10 +17,8 @@ Reviewed: 2026-11-20. This guide matches the repository profiles, not an asserti
 | FlClash / Mihomo: TUN enable | Disabled in the upstream core default config | Enabled | **DIFFERENT (engine)**; profile sets true; grant the required VPN/elevation permission and inspect app overrides |
 | FlClash / Mihomo: built-in DNS enable | Disabled in the upstream core default config | Enabled | **DIFFERENT (engine)**; supplied by the profile |
 | FlClash / Mihomo: concurrent TCP dialing | Disabled in the upstream core default config | Enabled | **DIFFERENT (engine)**; supplied by the profile |
-| QuanX: system DNS participation | Normally participates when no encrypted global resolver or no-system exception excludes it | Explicit no-system plus global DoH | **DIFFERENT (documented DNS baseline)**; supplied by the profile; global encrypted DNS already excludes ordinary global resolvers |
-| QuanX: unsupported-UDP fallback | reject by documented default | reject | **SAME**; keep it rather than introducing direct fallback |
 
-Engine defaults above are not claims about a fresh FlClash installation's UI. FlClash can write its own effective configuration. Compare the running configuration with the imported profile if behavior differs. Sources: [Mihomo defaults](https://github.com/MetaCubeX/mihomo/blob/Meta/config/config.go), [Loon DNS](https://nsloon.app/docs/DNS/), [QuanX sample and parameter notes](https://github.com/crossutility/Quantumult-X/blob/master/sample.conf).
+Engine defaults above are not claims about a fresh FlClash installation's UI. FlClash can write its own effective configuration. Compare the running configuration with the imported profile if behavior differs. Sources: [Mihomo defaults](https://github.com/MetaCubeX/mihomo/blob/Meta/config/config.go), [Loon DNS](https://nsloon.app/docs/DNS/).
 
 ## Cross-Client Checklist
 
@@ -34,14 +32,14 @@ dedicated services and broad fallback. Special does not bypass advertising.
 Loon's former local Special copy was removed; native local/plugin priority
 still needs to be considered when adding future exceptions.
 
-| Item | Loon | Stash | QuanX | FlClash |
-| --- | --- | --- | --- | --- |
-| Normal routing | Rule mode | Rule mode | Rule/filter mode | Rule mode |
-| VPN / interception | TUN Only for the diagram's DNS-blocking workflow | Native Stash VPN | Native QuanX VPN | TUN enabled for system-wide capture |
-| ForeignFly | Auto_SG, then Auto_JP, then Auto_US | Same region priority | Manual region, defaults to Auto_SG | Same priority as Loon/Stash |
-| Regional selection | Latency test, 600 s, 80 ms tolerance | Latency test, 180 s, 80 ms tolerance | Latency test, 600 s, 80 ms tolerance | Latency test, 180 s, 80 ms tolerance |
-| Device reflection | Enabled plugin for 10.7.0.1 | App loopback-route setting, only if needed | reflected_routes enabled; requires build 952+ | Not enabled by this profile |
-| MITM | Only for enabled HTTPS-rewrite plugins and a personal trusted CA | Optional JD override only when explicitly enabled | Off unless deliberately adding a reviewed rewrite | Not configured by this project's profile |
+| Item | Loon | Stash | FlClash |
+| --- | --- | --- | --- |
+| Normal routing | Rule mode | Rule mode | Rule mode |
+| VPN / interception | TUN Only for the diagram's DNS-blocking workflow | Native Stash VPN | TUN enabled for system-wide capture |
+| ForeignFly | Auto_SG, then Auto_JP, then Auto_US | Same region priority | Same priority as Loon/Stash |
+| Regional selection | Latency test, 600 s, 80 ms tolerance | Latency test, 180 s, 80 ms tolerance | Latency test, 180 s, 80 ms tolerance |
+| Device reflection | Enabled plugin for 10.7.0.1 | App loopback-route setting, only if needed | Not enabled by this profile |
+| MITM | Only for enabled HTTPS-rewrite plugins and a personal trusted CA | Optional JD override only when explicitly enabled | Not configured by this project's profile |
 
 These rows are **PROFILE** values or workflow recommendations. App factory defaults are **VERIFY VERSION** unless documented above. Latency preference is not maximum download bandwidth. The 80 ms tolerance can keep a nearly as fast node. A saved manual selection overrides the default automatic option; verify the selected child of LocalFly and ForeignFly.
 
@@ -62,7 +60,7 @@ See the detailed [diagram-based checklist](Loon/README.md#recommended-app-settin
 
 The profile uses a 5-second test timeout, not the diagram's 2 seconds. Keep unreviewed plugins disabled. DNS rejection returning LoopbackIP is unrelated to sideloading IP reflection. Broad bypass routes and globally disabling QUIC/STUN are not mandatory recommendations.
 
-For SideStore `10.7.0.1` loopback on iOS (Loon `Loopback.loon.lpx`, QuanX `reflected_routes = 10.7.0.1/32`, or Stash app-level tunnel loopback): in SideStore `Settings -> Connection Config`, turn **OFF** `Use Local VPN`, set `Device IP` to `10.7.0.1`, tap `Confirm`, force-quit and reopen SideStore, then reconnect the proxy VPN.
+For SideStore `10.7.0.1` loopback on iOS (Loon `Loopback.loon.lpx` or Stash app-level tunnel loopback): in SideStore `Settings -> Connection Config`, turn **OFF** `Use Local VPN`, set `Device IP` to `10.7.0.1`, tap `Confirm`, force-quit and reopen SideStore, then reconnect the proxy VPN.
 
 ## Stash
 
@@ -77,20 +75,6 @@ For SideStore `10.7.0.1` loopback on iOS (Loon `Loopback.loon.lpx`, QuanX `refle
 
 The profile already contains encrypted DNS and follow-rule. Stash manages its tunnel: do not copy Mihomo TUN keys or the Loon STUN switches into it. Avoid stacking multiple huge adblock lists. See [Stash performance settings](https://stash.wiki/en/features/network-performance-enhance), [MITM guidance](https://stash.wiki/en/http-engine/mitm), and the [loopback announcement](https://t.me/StashFeed/222). The announcement alone does not establish compatibility with every sideloaded tool.
 
-## Quantumult X
-
-| Item | Recommendation / Current State | Default Status |
-| --- | --- | --- |
-| System DNS | Keep no-system and encrypted DNS | **DIFFERENT baseline**, as qualified above; profile-managed |
-| AAAA responses | Keep no-ipv6 until IPv6 routing is deliberately tested | **PROFILE**; app factory default unverified |
-| Edge/Airport resource parsing | Keep the repository parser and opt-parser=true, with the cert=1 resource fragment | **PROFILE**; no factory parser selection is assumed |
-| Reflected route | Keep 10.7.0.1/32 only on version 1.9.0 build 952+ or a compatible later build | **PROFILE**; not safe to import into an older version |
-| ForeignFly selection | Auto_SG normally; choose Auto_JP/Auto_US manually if required | **PROFILE**; this is not automatic cross-region fallback |
-| Rewrite / MITM / tasks | Leave unused capabilities inactive; do not add public CA material | **VERIFY VERSION** for UI defaults; profile sections are empty |
-| Global STUN/QUIC drops | Do not enable by default; assess calls, video and games first | **PROFILE** keeps the optional drop line commented |
-
-Do not change the HTTP server_check_url to HTTPS merely to match DoH: these are separate features. Keep DNS exclusions narrow. See the [QuanX guide](QuanX/README.md), [official parameter notes](https://github.com/crossutility/Quantumult-X/blob/master/sample.conf), and [reflection update](https://t.me/QuanXNews/434).
-
 ## FlClash On Windows And Android
 
 | Manual Setting | Recommendation | Default Status |
@@ -103,7 +87,7 @@ Do not change the HTTP server_check_url to HTTPS merely to match DoH: these are 
 | LAN sharing | Off unless needed | **PROFILE** uses allow-lan=false and loopback bind |
 | Controller access | Keep local-only; use a private strong secret if the API is used | **PROFILE** binds loopback with placeholder `replace-with-strong-secret`; replace it with a private strong secret before enabling external/API access |
 
-The profile enables strict TUN routing, DNS interception, encrypted split DNS, `store-fake-ip`, and concurrent TCP dialing. It intentionally has no standalone DNS listener: do not manually point the OS to 127.0.0.1:1053. For EasyTier virtual networking (`10.88.0.0/24`), `tun.route-exclude-address` excludes `10.88.0.0/24` and EasyTier MagicDNS `100.100.100.101/32` from TUN capture, while `fake-ip-filter`, `Special`, and `Applications` keep EasyTier domains/processes and `alphatip.top` on direct real-IP resolution. Android now has a dedicated `hello_FlClash_Android.yaml` template that omits desktop `Applications` and drops `no-resolve` on bottom `DomesticIP` / `GEOIP,CN` for mini-programs (matching iOS Stash/Loon/QuanX), while Windows desktop (`hello_FlClash.yaml`), Ubuntu (`hello_mihomo.yaml`), and work OpenWrt (`hello_openclash.yaml`) retain `no-resolve` to prevent AI/dev DNS leaks. In recent builds, inspect effective per-key overrides rather than assuming all imported values won. See [FlClash project](https://github.com/chen08209/FlClash), [release/override notes](https://chen08209.github.io/FlClash/), and [Mihomo DNS documentation](https://wiki.metacubex.one/config/dns/).
+The profile enables strict TUN routing, DNS interception, encrypted split DNS, `store-fake-ip`, and concurrent TCP dialing. It intentionally has no standalone DNS listener: do not manually point the OS to 127.0.0.1:1053. For EasyTier virtual networking (`10.88.0.0/24`), `tun.route-exclude-address` excludes `10.88.0.0/24` and EasyTier MagicDNS `100.100.100.101/32` from TUN capture, while `fake-ip-filter`, `Special`, and `Applications` keep EasyTier domains/processes and `alphatip.top` on direct real-IP resolution. Android now has a dedicated `hello_FlClash_Android.yaml` template that omits desktop `Applications` and drops `no-resolve` on bottom `DomesticIP` / `GEOIP,CN` for mini-programs (matching iOS Stash/Loon), while Windows desktop (`hello_FlClash.yaml`), Ubuntu (`hello_mihomo.yaml`), and work OpenWrt (`hello_openclash.yaml`) retain `no-resolve` to prevent AI/dev DNS leaks. In recent builds, inspect effective per-key overrides rather than assuming all imported values won. See [FlClash project](https://github.com/chen08209/FlClash), [release/override notes](https://chen08209.github.io/FlClash/), and [Mihomo DNS documentation](https://wiki.metacubex.one/config/dns/).
 
 ## OpenClash And Ubuntu
 

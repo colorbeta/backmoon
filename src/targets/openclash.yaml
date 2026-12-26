@@ -1,0 +1,22 @@
+name: openclash
+format: mihomo
+output: hello_openclash.yaml
+header:
+  - '# OpenWrt OpenClash / Mihomo template'
+  - '# Enable OpenClash DNS hijack in the OpenClash UI. Replace subscription URL before use.'
+rules_comment: '# Manual deny, LAN, ads, Special/application direct, services and final fallback.'
+top_overrides:
+  redir-port: 7892
+  tproxy-port: 7895
+  allow-lan: true
+  bind-address: '*'
+  find-process-mode: 'off'
+include_tun: false
+dns_listen: 0.0.0.0:1053
+fake_ip_filter_extra:
+  - account.xiaomi.com
+dns_policy_omit:
+  - '+.et.net'
+include_applications: false
+bottom_no_resolve: true
+process_names: []

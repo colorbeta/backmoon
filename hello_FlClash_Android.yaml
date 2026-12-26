@@ -6,7 +6,7 @@ bind-address: 127.0.0.1
 mode: rule
 log-level: warning
 ipv6: false
-external-controller: 127.0.0.1:9090
+external-controller: '127.0.0.1:9090'
 secret: 'replace-with-strong-secret'
 unified-delay: true
 tcp-concurrent: true
@@ -16,8 +16,8 @@ tun:
   enable: true
   stack: mixed
   dns-hijack:
-  - any:53
-  - tcp://any:53
+  - 'any:53'
+  - 'tcp://any:53'
   auto-route: true
   auto-detect-interface: true
   strict-route: true
@@ -39,8 +39,8 @@ dns:
   - 223.6.6.6
   - 119.29.29.29
   nameserver:
-  - https://1.1.1.1/dns-query#LocalFly
-  - https://8.8.8.8/dns-query#LocalFly
+  - 'https://1.1.1.1/dns-query#LocalFly'
+  - 'https://8.8.8.8/dns-query#LocalFly'
   fake-ip-filter:
   # T3 Connect / Cloudflare Tunnel, EasyTier, and personal domains need real destination addresses.
   - +.alphatip.top
@@ -58,144 +58,147 @@ dns:
   - localhost.ptlogin2.qq.com
   - +.msftconnecttest.com
   - +.msftncsi.com
-  - time.*.com
+  - 'time.*.com'
   - +.pool.ntp.org
   - +.ntp.ubuntu.com
-  - ntp.*.com
+  - 'ntp.*.com'
   - '*.ntp.org.cn'
-  - time.*.gov
-  - time.*.edu.cn
+  - 'time.*.gov'
+  - 'time.*.edu.cn'
   - account.xiaomi.com
   respect-rules: true
   proxy-server-nameserver:
-  - https://dns.alidns.com/dns-query
-  - https://223.6.6.6/dns-query
+  - 'https://dns.alidns.com/dns-query'
+  - 'https://223.6.6.6/dns-query'
   direct-nameserver:
-  - https://dns.alidns.com/dns-query
-  - https://223.6.6.6/dns-query
+  - 'https://dns.alidns.com/dns-query'
+  - 'https://223.6.6.6/dns-query'
   nameserver-policy:
     "rule-set:Special,Private,SteamCN,DomesticCN,MicroSoft":
-    - https://dns.alidns.com/dns-query#DIRECT
-    - https://223.6.6.6/dns-query#DIRECT
+    - 'https://dns.alidns.com/dns-query#DIRECT'
+    - 'https://223.6.6.6/dns-query#DIRECT'
     "+.et.net":
-    - 100.100.100.101#DIRECT
+    - '100.100.100.101#DIRECT'
     "rule-set:ai,GoogleDomain":
-    - https://1.1.1.1/dns-query#ForeignFly
-    - https://8.8.8.8/dns-query#ForeignFly
+    - 'https://1.1.1.1/dns-query#ForeignFly'
+    - 'https://8.8.8.8/dns-query#ForeignFly'
 proxy-providers:
   Airport:
     type: http
     proxy: DIRECT
-    url: https://example.com/replace-with-your-subscription
+    url: 'https://example.com/replace-with-your-subscription'
     interval: 3600
     path: ./providers/airport.yaml
     health-check:
       enable: true
       lazy: false
       interval: 180
-      url: https://www.gstatic.com/generate_204
+      url: 'https://www.gstatic.com/generate_204'
 proxy-groups:
 - name: MicroSoft
+  icon: 'https://raw.githubusercontent.com/colorbeta/backmoon/test/icon/MicroSoft.png'
   type: select
   proxies: [DIRECT, LocalFly, ForeignFly, Manual, Auto_HK, Auto_TW, Auto_JP, Auto_SG, Auto_US]
 - name: TikTok
+  icon: 'https://raw.githubusercontent.com/colorbeta/backmoon/test/icon/TikTok.png'
   type: select
   proxies: [ForeignFly, LocalFly, Manual, Auto_HK, Auto_TW, Auto_JP, Auto_SG, Auto_US]
 - name: YouTube
+  icon: 'https://raw.githubusercontent.com/colorbeta/backmoon/test/icon/YouTube.png'
   type: select
   proxies: [LocalFly, ForeignFly, Manual, Auto_HK, Auto_TW, Auto_JP, Auto_SG, Auto_US]
 - name: LocalFly
-  icon: https://raw.githubusercontent.com/colorbeta/backmoon/test/icon/LocalFly.png
+  icon: 'https://raw.githubusercontent.com/colorbeta/backmoon/test/icon/LocalFly.png'
   type: select
   proxies: [LocalFly-AUTO, Manual, SelfFly, Auto_TW, Auto_HK, Auto_JP, Auto_SG, Auto_US]
 - name: ForeignFly
-  icon: https://raw.githubusercontent.com/colorbeta/backmoon/test/icon/ForeignFly.png
+  icon: 'https://raw.githubusercontent.com/colorbeta/backmoon/test/icon/ForeignFly.png'
   type: select
   proxies: [ForeignFly-AUTO, Manual, SelfFly, Auto_SG, Auto_JP, Auto_US]
 - name: Manual
-  icon: https://raw.githubusercontent.com/colorbeta/backmoon/test/icon/Auto.png
+  icon: 'https://raw.githubusercontent.com/colorbeta/backmoon/test/icon/Auto.png'
   type: select
   use:
   - Airport
-- name: LocalFly-AUTO
-  icon: https://raw.githubusercontent.com/colorbeta/backmoon/test/icon/Auto.png
-  type: url-test
+- name: 'LocalFly-AUTO'
+  icon: 'https://raw.githubusercontent.com/colorbeta/backmoon/test/icon/Auto.png'
+  type: 'url-test'
   hidden: true
   use:
   - Airport
   exclude-filter: '(?i)SG 🇸🇬|链式SOCKS5'
   filter: '(?i)香港|港[ _-]*[0-9]|🇭🇰|台湾|台灣|臺灣|台北|臺北|台[ _-]*[0-9]|🇹🇼|日本|东京|東京|大阪|日[ _-]*[0-9]|🇯🇵|新加坡|狮城|獅城|🇸🇬|美国|美國|美[ _-]*[0-9]|🇺🇸|(^|[^a-z])(HK|HKG|Hong[ _-]*Kong|TW|TWN|Taiwan|Taipei|JP|JPN|OCJP[0-9]*|Japan|Tokyo|Osaka|SG|SGP|Singapore|US|USA|United[ _-]*States|America)([^a-z]|$)'
-  url: https://www.gstatic.com/generate_204
+  url: 'https://www.gstatic.com/generate_204'
   interval: 180
   tolerance: 50
   lazy: false
-- name: ForeignFly-AUTO
-  icon: https://raw.githubusercontent.com/colorbeta/backmoon/test/icon/Auto.png
+- name: 'ForeignFly-AUTO'
+  icon: 'https://raw.githubusercontent.com/colorbeta/backmoon/test/icon/Auto.png'
   type: fallback
   hidden: true
   proxies: [Auto_SG, Auto_JP, Auto_US]
-  url: https://www.gstatic.com/generate_204
+  url: 'https://www.gstatic.com/generate_204'
   interval: 180
   lazy: false
 - name: SelfFly
-  icon: https://raw.githubusercontent.com/colorbeta/backmoon/test/icon/Auto.png
-  type: url-test
+  icon: 'https://raw.githubusercontent.com/colorbeta/backmoon/test/icon/Auto.png'
+  type: 'url-test'
   use:
   - Airport
   exclude-filter: '(?i)-xp-'
   filter: '(?i)(^|[^a-z])Self([^a-z]|$)'
-  url: https://www.gstatic.com/generate_204
+  url: 'https://www.gstatic.com/generate_204'
   interval: 180
   tolerance: 50
   lazy: false
 - name: Auto_HK
-  icon: https://raw.githubusercontent.com/colorbeta/backmoon/test/icon/HongKong.png
-  type: url-test
+  icon: 'https://raw.githubusercontent.com/colorbeta/backmoon/test/icon/HongKong.png'
+  type: 'url-test'
   use:
   - Airport
   filter: '(?i)香港|港[ _-]*[0-9]|🇭🇰|(^|[^a-z])(HK|HKG|Hong[ _-]*Kong)([^a-z]|$)'
-  url: https://www.gstatic.com/generate_204
+  url: 'https://www.gstatic.com/generate_204'
   interval: 180
   tolerance: 50
   lazy: false
 - name: Auto_TW
-  icon: https://raw.githubusercontent.com/colorbeta/backmoon/test/icon/Taiwan.png
-  type: url-test
+  icon: 'https://raw.githubusercontent.com/colorbeta/backmoon/test/icon/Taiwan.png'
+  type: 'url-test'
   use:
   - Airport
   filter: '(?i)台湾|台灣|臺灣|台北|臺北|台[ _-]*[0-9]|🇹🇼|(^|[^a-z])(TW|TWN|Taiwan|Taipei)([^a-z]|$)'
-  url: https://www.gstatic.com/generate_204
+  url: 'https://www.gstatic.com/generate_204'
   interval: 180
   tolerance: 50
   lazy: false
 - name: Auto_JP
-  icon: https://raw.githubusercontent.com/colorbeta/backmoon/test/icon/Japan.png
-  type: url-test
+  icon: 'https://raw.githubusercontent.com/colorbeta/backmoon/test/icon/Japan.png'
+  type: 'url-test'
   use:
   - Airport
   filter: '(?i)日本|东京|東京|大阪|日[ _-]*[0-9]|🇯🇵|(^|[^a-z])(JP|JPN|OCJP[0-9]*|Japan|Tokyo|Osaka)([^a-z]|$)'
-  url: https://www.gstatic.com/generate_204
+  url: 'https://www.gstatic.com/generate_204'
   interval: 180
   tolerance: 50
   lazy: false
 - name: Auto_SG
-  icon: https://raw.githubusercontent.com/colorbeta/backmoon/test/icon/Singapore.png
-  type: url-test
+  icon: 'https://raw.githubusercontent.com/colorbeta/backmoon/test/icon/Singapore.png'
+  type: 'url-test'
   use:
   - Airport
   exclude-filter: '(?i)SG 🇸🇬|链式SOCKS5'
   filter: '(?i)新加坡|狮城|獅城|🇸🇬|(^|[^a-z])(SG|SGP|Singapore)([^a-z]|$)'
-  url: https://www.gstatic.com/generate_204
+  url: 'https://www.gstatic.com/generate_204'
   interval: 180
   tolerance: 50
   lazy: false
 - name: Auto_US
-  icon: https://raw.githubusercontent.com/colorbeta/backmoon/test/icon/UnitedStates.png
-  type: url-test
+  icon: 'https://raw.githubusercontent.com/colorbeta/backmoon/test/icon/UnitedStates.png'
+  type: 'url-test'
   use:
   - Airport
   filter: '(?i)美国|美國|美[ _-]*[0-9]|🇺🇸|(^|[^a-z])(US|USA|United[ _-]*States|America)([^a-z]|$)'
-  url: https://www.gstatic.com/generate_204
+  url: 'https://www.gstatic.com/generate_204'
   interval: 180
   tolerance: 50
   lazy: false
@@ -229,145 +232,145 @@ rule-providers:
   MicroSoft:
     type: http
     behavior: domain
-    url: https://raw.githubusercontent.com/colorbeta/backmoon/test/Clash/mrs/MicroSoft.mrs
+    format: mrs
+    url: 'https://raw.githubusercontent.com/colorbeta/backmoon/test/Clash/mrs/MicroSoft.mrs'
     path: ./Clash/mrs/MicroSoft.mrs
     interval: 86400
-    format: mrs
   Forbid:
     type: http
     behavior: classical
-    url: https://raw.githubusercontent.com/colorbeta/backmoon/test/Clash/rule/Forbid.yaml
+    url: 'https://raw.githubusercontent.com/colorbeta/backmoon/test/Clash/rule/Forbid.yaml'
     path: ./Clash/rule/Forbid.yaml
     interval: 86400
   Special:
     type: http
     behavior: domain
     format: mrs
-    url: https://raw.githubusercontent.com/colorbeta/backmoon/test/Clash/mrs/Special.mrs
+    url: 'https://raw.githubusercontent.com/colorbeta/backmoon/test/Clash/mrs/Special.mrs'
     path: ./Clash/mrs/Special.mrs
     interval: 86400
   Private:
     type: http
     behavior: domain
     format: mrs
-    url: https://raw.githubusercontent.com/colorbeta/backmoon/test/Clash/mrs/Private.mrs
+    url: 'https://raw.githubusercontent.com/colorbeta/backmoon/test/Clash/mrs/Private.mrs'
     path: ./Clash/mrs/Private.mrs
     interval: 86400
   LanCIDR:
     type: http
     behavior: ipcidr
     format: mrs
-    url: https://raw.githubusercontent.com/colorbeta/backmoon/test/Clash/mrs/LanCIDR.mrs
+    url: 'https://raw.githubusercontent.com/colorbeta/backmoon/test/Clash/mrs/LanCIDR.mrs'
     path: ./Clash/mrs/LanCIDR.mrs
     interval: 86400
   adblock:
     type: http
     behavior: domain
     format: mrs
-    url: https://raw.githubusercontent.com/217heidai/adblockfilters/main/rules/adblockmihomolite.mrs
+    url: 'https://raw.githubusercontent.com/217heidai/adblockfilters/main/rules/adblockmihomolite.mrs'
     path: ./Clash/mrs/adblock.mrs
     interval: 28800
   ai:
     type: http
     behavior: domain
     format: mrs
-    url: https://raw.githubusercontent.com/colorbeta/backmoon/test/Clash/mrs/ai.mrs
+    url: 'https://raw.githubusercontent.com/colorbeta/backmoon/test/Clash/mrs/ai.mrs'
     path: ./Clash/mrs/ai.mrs
     interval: 86400
   YouTube:
     type: http
     behavior: classical
-    url: https://raw.githubusercontent.com/colorbeta/backmoon/test/Clash/rule/youtube.yaml
+    url: 'https://raw.githubusercontent.com/colorbeta/backmoon/test/Clash/rule/youtube.yaml'
     path: ./Clash/rule/youtube.yaml
     interval: 86400
   ForeignMedia:
     type: http
     behavior: classical
-    url: https://raw.githubusercontent.com/colorbeta/backmoon/test/Clash/rule/ForeignMedia.yaml
+    url: 'https://raw.githubusercontent.com/colorbeta/backmoon/test/Clash/rule/ForeignMedia.yaml'
     path: ./Clash/rule/ForeignMedia.yaml
     interval: 86400
   GoogleDomain:
     type: http
     behavior: domain
     format: mrs
-    url: https://raw.githubusercontent.com/colorbeta/backmoon/test/Clash/mrs/google_domain.mrs
+    url: 'https://raw.githubusercontent.com/colorbeta/backmoon/test/Clash/mrs/google_domain.mrs'
     path: ./Clash/mrs/google_domain.mrs
     interval: 86400
   GoogleIP:
     type: http
     behavior: ipcidr
     format: mrs
-    url: https://raw.githubusercontent.com/colorbeta/backmoon/test/Clash/mrs/google_ip.mrs
+    url: 'https://raw.githubusercontent.com/colorbeta/backmoon/test/Clash/mrs/google_ip.mrs'
     path: ./Clash/mrs/google_ip.mrs
     interval: 86400
   GitHub:
     type: http
     behavior: classical
-    url: https://raw.githubusercontent.com/colorbeta/backmoon/test/Clash/rule/github.yaml
+    url: 'https://raw.githubusercontent.com/colorbeta/backmoon/test/Clash/rule/github.yaml'
     path: ./Clash/rule/github.yaml
     interval: 86400
   Telegram:
     type: http
     behavior: classical
-    url: https://raw.githubusercontent.com/colorbeta/backmoon/test/Clash/rule/telegram.yaml
+    url: 'https://raw.githubusercontent.com/colorbeta/backmoon/test/Clash/rule/telegram.yaml'
     path: ./Clash/rule/telegram.yaml
     interval: 86400
   SteamCN:
     type: http
     behavior: domain
     format: mrs
-    url: https://raw.githubusercontent.com/colorbeta/backmoon/test/Clash/mrs/steam_cn.mrs
+    url: 'https://raw.githubusercontent.com/colorbeta/backmoon/test/Clash/mrs/steam_cn.mrs'
     path: ./Clash/mrs/steam_cn.mrs
     interval: 86400
   Steam:
     type: http
     behavior: domain
     format: mrs
-    url: https://raw.githubusercontent.com/colorbeta/backmoon/test/Clash/mrs/steam.mrs
+    url: 'https://raw.githubusercontent.com/colorbeta/backmoon/test/Clash/mrs/steam.mrs'
     path: ./Clash/mrs/steam.mrs
     interval: 86400
   DomesticMedia:
     type: http
     behavior: classical
-    url: https://raw.githubusercontent.com/colorbeta/backmoon/test/Clash/rule/DomesticMedia.yaml
+    url: 'https://raw.githubusercontent.com/colorbeta/backmoon/test/Clash/rule/DomesticMedia.yaml'
     path: ./Clash/rule/DomesticMedia.yaml
     interval: 86400
   Technology:
     type: http
     behavior: classical
-    url: https://raw.githubusercontent.com/colorbeta/backmoon/test/Clash/rule/Technology.yaml
+    url: 'https://raw.githubusercontent.com/colorbeta/backmoon/test/Clash/rule/Technology.yaml'
     path: ./Clash/rule/Technology.yaml
     interval: 86400
   apple:
     type: http
     behavior: classical
-    url: https://raw.githubusercontent.com/colorbeta/backmoon/test/Clash/rule/apple.yaml
+    url: 'https://raw.githubusercontent.com/colorbeta/backmoon/test/Clash/rule/apple.yaml'
     path: ./Clash/rule/apple.yaml
     interval: 86400
   tiktok:
     type: http
     behavior: domain
     format: mrs
-    url: https://raw.githubusercontent.com/colorbeta/backmoon/test/Clash/mrs/tiktok.mrs
+    url: 'https://raw.githubusercontent.com/colorbeta/backmoon/test/Clash/mrs/tiktok.mrs'
     path: ./Clash/mrs/tiktok.mrs
     interval: 86400
   Domestic:
     type: http
     behavior: classical
-    url: https://raw.githubusercontent.com/colorbeta/backmoon/test/Clash/rule/Domestic.yaml
+    url: 'https://raw.githubusercontent.com/colorbeta/backmoon/test/Clash/rule/Domestic.yaml'
     path: ./Clash/rule/Domestic.yaml
     interval: 86400
   DomesticCN:
     type: http
     behavior: domain
     format: mrs
-    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/cn.mrs
+    url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/cn.mrs'
     path: ./Clash/mrs/DomesticCN.mrs
     interval: 86400
   DomesticIP:
     type: http
     behavior: ipcidr
     format: mrs
-    url: https://raw.githubusercontent.com/colorbeta/backmoon/test/Clash/mrs/DomesticIP.mrs
+    url: 'https://raw.githubusercontent.com/colorbeta/backmoon/test/Clash/mrs/DomesticIP.mrs'
     path: ./Clash/mrs/DomesticIP.mrs
     interval: 86400

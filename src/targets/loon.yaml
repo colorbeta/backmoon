@@ -1,0 +1,67 @@
+name: loon
+format: loon
+output: hello_Loon.conf
+header:
+  - '# Loon 3.5.3 build 1008+ native profile'
+  - '# Configure a client-native node subscription before enabling the VPN.'
+  - '# [Remote Filter] matches all enabled subscriptions and local nodes automatically.'
+  - '# Native iOS import and handshake testing is required.'
+  - '# In the app''s DNS settings, disable fallback to ordinary DNS.'
+interval: 600
+tolerance: 80
+general:
+  ip-mode: v4-only
+  ipv6-vif: 'off'
+  real-ip-comment: '# Keep tunnel endpoints, EasyTier, and personal domains out of Fake IP without bypassing the rule engine.'
+  real-ip:
+    - argotunnel.com
+    - '*.argotunnel.com'
+    - cfargotunnel.com
+    - '*.cfargotunnel.com'
+    - t3coderelay.com
+    - '*.t3coderelay.com'
+    - alphatip.top
+    - '*.alphatip.top'
+    - easytier.cn
+    - '*.easytier.cn'
+    - easytier.top
+    - '*.easytier.top'
+    - '*.et.net'
+    - tailscale.com
+    - '*.tailscale.com'
+    - ts.net
+    - '*.ts.net'
+    - fwa.lifesizecloud.com
+    - '*.ntp.ubuntu.com'
+  ssid-trigger: '"default":rule,"cellular":rule,"Symantec_5G1":direct,"Symantec_5G2":direct'
+  doh-server: https://223.5.5.5/dns-query
+  hijack-dns: '*:53'
+  allow-wifi-access: 'false'
+  udp-fallback-mode: REJECT
+  disable-stun: 'false'
+  proxy-test-url: https://www.gstatic.com/generate_204
+  internet-test-url: http://wifi.vivo.com.cn/generate_204
+  test-timeout: '5'
+  sni-sniffing: 'true'
+plugins_comment: '# Unreviewed remote dependencies and aggressive HTTPDNS blocking remain disabled.'
+plugins:
+  - { path: Loon/module/BlockAdvertisers.lpx, enabled: true }
+  - { path: Loon/module/Loopback.loon.lpx, enabled: true }
+  - { path: Loon/module/Block_HTTPDNS.lpx, enabled: false }
+  - { path: Loon/module/Amap_remove_ads.lpx, enabled: false }
+  - { path: Loon/module/AppleWeatherEnhancer.lpx, enabled: false }
+  - { path: Loon/module/JD_Price.lpx, enabled: true }
+  - { path: Loon/module/JD_remove_ads.lpx, enabled: false }
+  - { path: Loon/module/Bilibili_remove_ads.lpx, enabled: false }
+  - { path: Loon/module/Weibo_intl_remove_ads.lpx, enabled: true }
+  - { path: Loon/module/Weibo_remove_ads.lpx, enabled: false }
+  - { path: Loon/module/smzdm_remove_ads.lpx, enabled: false }
+placeholder_remote_proxies:
+  - 'Airport = https://example.com/replace-with-airport-loon-nodes,enabled=false'
+  - 'edgetunnel = https://example.com/replace-with-edgetunnel-loon-nodes,enabled=false'
+rules:
+  - 'GEOIP,CN,DIRECT'
+  - 'FINAL,LocalFly'
+mitm_comment: '# Generate and trust your own CA in Loon; no certificate material is published.'
+mitm:
+  - 'skip-server-cert-verify = false'

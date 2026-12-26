@@ -1,0 +1,16 @@
+name: mihomo
+format: mihomo
+output: hello_mihomo.yaml
+header:
+  - '# Ubuntu Mihomo template'
+  - '# Run with permission to create TUN routes. Replace subscription URL before use.'
+rules_comment: '# Manual deny, LAN, ads, Special/application direct, services and final fallback.'
+dns_listen: 127.0.0.1:1053
+fake_ip_filter_extra:
+  - account.xiaomi.com
+include_applications: true
+bottom_no_resolve: true
+process_names:
+  - claude-desktop
+  - cursor
+  - antigravity

@@ -1,0 +1,46 @@
+name: stash
+format: stash
+output: hello_Stash.yaml
+header:
+  - '# Stash iOS template'
+  - '# Stash owns the iOS VPN path; encrypted DNS is used without Mihomo-only TUN fields. Replace subscription URL before use.'
+rules_comment: '# Manual deny, LAN, ads, Special/application direct, services and final fallback.'
+include_applications: true
+bottom_no_resolve: false
+ssid_direct:
+  - Symantec_5G1
+  - Symantec_5G2
+extra_rules_after_forbid:
+  - IP-CIDR,223.5.5.5/32,DIRECT,no-resolve
+  - IP-CIDR,223.6.6.6/32,DIRECT,no-resolve
+dns:
+  enable: true
+  listen: 127.0.0.1:1053
+  ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  use-hosts: true
+  default-nameserver:
+    - 223.5.5.5
+    - 223.6.6.6
+    - 119.29.29.29
+  proxy-server-nameserver:
+    - https://223.5.5.5/dns-query
+    - https://223.6.6.6/dns-query
+  nameserver:
+    - https://1.1.1.1/dns-query
+    - https://8.8.8.8/dns-query
+  nameserver-policy:
+    'rule-set:Special,Private,SteamCN,DomesticMedia,Domestic,DomesticCN':
+      - https://223.5.5.5/dns-query
+      - https://223.6.6.6/dns-query
+    'rule-set:MicroSoft':
+      - https://223.5.5.5/dns-query
+      - https://223.6.6.6/dns-query
+    'rule-set:ai,Google':
+      - https://1.1.1.1/dns-query
+      - https://8.8.8.8/dns-query
+    'rule-set:YouTube,ForeignMedia,GitHub,Telegram,Steam,apple,tiktok,Technology':
+      - https://1.1.1.1/dns-query
+      - https://8.8.8.8/dns-query
+  follow-rule: true

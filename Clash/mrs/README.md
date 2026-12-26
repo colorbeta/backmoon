@@ -26,15 +26,15 @@ Editable sources are in Clash/rule; supported binary exports are in Clash/mrs. M
 | ForeignMedia.yaml | YAML only | Overseas media (Netflix and Spotify, excluding YouTube) | LocalFly |
 | Technology.yaml | YAML only | Remaining technology services | LocalFly |
 
-OpenClash, FlClash and Ubuntu Mihomo profiles use supported MRS exports. Stash retains YAML providers for compatibility. Loon and QuanX use native text exports in their platform directories. See [rule provenance](../rule/SOURCES.md).
+OpenClash, FlClash and Ubuntu Mihomo profiles use supported MRS exports. Stash retains YAML providers for compatibility. Loon uses native text exports in its platform directory. See [rule provenance](../rule/SOURCES.md).
 
 MRS can compact duplicate suffixes and merge IP ranges, so decoded counts need not equal source counts.
 
 ## Groups
 
-Business destinations are REJECT, DIRECT, LocalFly, ForeignFly and MicroSoft. MicroSoft defaults to DIRECT and can select LocalFly, ForeignFly or an individual region. LocalFly allows TW/HK/JP/SG/US plus SelfFly; ForeignFly allows SG/JP/US plus SelfFly. Visible groups are SelfFly (self-hosted nodes matching `Self`), Auto_HK, Auto_TW, Auto_JP, Auto_SG and Auto_US, with 180-second checks in YAML profiles (600 seconds in Loon/QuanX) and 50 ms switching tolerance (80 ms in Loon/QuanX).
+Business destinations are REJECT, DIRECT, LocalFly, ForeignFly and MicroSoft. MicroSoft defaults to DIRECT and can select LocalFly, ForeignFly or an individual region. LocalFly allows TW/HK/JP/SG/US plus SelfFly; ForeignFly allows SG/JP/US plus SelfFly. Visible groups are SelfFly (self-hosted nodes matching `Self`), Auto_HK, Auto_TW, Auto_JP, Auto_SG and Auto_US, with 180-second checks in YAML profiles (600 seconds in Loon) and 50 ms switching tolerance (80 ms in Loon).
 
-In Mihomo profiles, ForeignFly-AUTO uses active (`lazy: false`) ordered SG-to-JP-to-US fallback; each region uses latency selection, excluding dead CF XHTTP nodes (`SG 🇸🇬|链式SOCKS5`). Loon and QuanX have different native behavior documented in their READMEs. Process rules only work where the client can identify the originating process, not on a bypass router observing Windows traffic.
+In Mihomo profiles, ForeignFly-AUTO uses active (`lazy: false`) ordered SG-to-JP-to-US fallback; each region uses latency selection, excluding dead CF XHTTP nodes (`SG 🇸🇬|链式SOCKS5`). Loon has different native behavior documented in its README. Process rules only work where the client can identify the originating process, not on a bypass router observing Windows traffic.
 
 ## Conversion
 

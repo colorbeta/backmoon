@@ -1,0 +1,14 @@
+name: android
+format: mihomo
+output: hello_FlClash_Android.yaml
+header:
+  - '# FlClash Android template'
+  - '# TUN and DNS hijack are enabled to reduce system DNS bypass. Replace subscription URL before use.'
+rules_comment: '# Manual deny, LAN, ads, Special direct, services and final fallback.'
+dns_listen: null
+dns_listen_comment: '# TUN handles DNS internally; no standalone TCP/UDP listener is needed.'
+fake_ip_filter_extra:
+  - account.xiaomi.com
+include_applications: false
+bottom_no_resolve: false
+process_names: []
