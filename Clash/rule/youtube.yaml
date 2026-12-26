@@ -1,0 +1,18 @@
+payload:
+- PROCESS-NAME,com.google.android.youtube
+- PROCESS-NAME,com.google.android.youtube.tv
+- DOMAIN-SUFFIX,googlevideo.com
+- DOMAIN-SUFFIX,video.google.com
+- DOMAIN-SUFFIX,youtu.be
+# YouTube country domains, including subdomains.
+- DOMAIN-REGEX,(^|\.)youtube\.(?:[a-z]{2,3}|co\.[a-z]{2}|com\.[a-z]{2})$
+- DOMAIN-SUFFIX,youtube.googleapis.com
+- DOMAIN-SUFFIX,youtubeeducation.com
+- DOMAIN-SUFFIX,youtubeembeddedplayer.googleapis.com
+- DOMAIN-SUFFIX,youtubei.googleapis.com
+- DOMAIN-SUFFIX,youtubekids.com
+- DOMAIN-SUFFIX,youtube-nocookie.com
+- DOMAIN-SUFFIX,youtube-ui.l.google.com
+- DOMAIN-SUFFIX,yt.be
+- DOMAIN-SUFFIX,yt3.ggpht.com
+- DOMAIN-SUFFIX,ytimg.com

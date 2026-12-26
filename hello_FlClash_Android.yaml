@@ -47,6 +47,8 @@ dns:
   - +.easytier.cn
   - +.easytier.top
   - +.et.net
+  - +.tailscale.com
+  - +.ts.net
   - fwa.lifesizecloud.com
   - +.argotunnel.com
   - +.cfargotunnel.com
@@ -95,15 +97,26 @@ proxy-providers:
 proxy-groups:
 - name: MicroSoft
   type: select
-  proxies: [DIRECT, LocalFly, ForeignFly, Auto_HK, Auto_TW, Auto_JP, Auto_SG, Auto_US]
+  proxies: [DIRECT, LocalFly, ForeignFly, Manual, Auto_HK, Auto_TW, Auto_JP, Auto_SG, Auto_US]
+- name: TikTok
+  type: select
+  proxies: [ForeignFly, LocalFly, Manual, Auto_HK, Auto_TW, Auto_JP, Auto_SG, Auto_US]
+- name: YouTube
+  type: select
+  proxies: [LocalFly, ForeignFly, Manual, Auto_HK, Auto_TW, Auto_JP, Auto_SG, Auto_US]
 - name: LocalFly
   icon: https://raw.githubusercontent.com/colorbeta/backmoon/test/icon/LocalFly.png
   type: select
-  proxies: [LocalFly-AUTO, SelfFly, Auto_TW, Auto_HK, Auto_JP, Auto_SG, Auto_US]
+  proxies: [LocalFly-AUTO, Manual, SelfFly, Auto_TW, Auto_HK, Auto_JP, Auto_SG, Auto_US]
 - name: ForeignFly
   icon: https://raw.githubusercontent.com/colorbeta/backmoon/test/icon/ForeignFly.png
   type: select
-  proxies: [ForeignFly-AUTO, SelfFly, Auto_SG, Auto_JP, Auto_US]
+  proxies: [ForeignFly-AUTO, Manual, SelfFly, Auto_SG, Auto_JP, Auto_US]
+- name: Manual
+  icon: https://raw.githubusercontent.com/colorbeta/backmoon/test/icon/Auto.png
+  type: select
+  use:
+  - Airport
 - name: LocalFly-AUTO
   icon: https://raw.githubusercontent.com/colorbeta/backmoon/test/icon/Auto.png
   type: url-test
@@ -196,6 +209,7 @@ rules:
 - RULE-SET,SteamCN,DIRECT
 - RULE-SET,DomesticMedia,DIRECT
 - RULE-SET,GitHub,LocalFly
+- RULE-SET,YouTube,YouTube
 - RULE-SET,ForeignMedia,LocalFly
 - RULE-SET,GoogleDomain,ForeignFly
 - RULE-SET,GoogleIP,ForeignFly,no-resolve
@@ -204,7 +218,7 @@ rules:
 - RULE-SET,Telegram,LocalFly
 - RULE-SET,Steam,LocalFly
 - RULE-SET,apple,LocalFly
-- RULE-SET,tiktok,LocalFly
+- RULE-SET,tiktok,TikTok
 - RULE-SET,Domestic,DIRECT
 - RULE-SET,DomesticCN,DIRECT
 - RULE-SET,Technology,LocalFly
@@ -259,6 +273,12 @@ rule-providers:
     format: mrs
     url: https://raw.githubusercontent.com/colorbeta/backmoon/test/Clash/mrs/ai.mrs
     path: ./Clash/mrs/ai.mrs
+    interval: 86400
+  YouTube:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/colorbeta/backmoon/test/Clash/rule/youtube.yaml
+    path: ./Clash/rule/youtube.yaml
     interval: 86400
   ForeignMedia:
     type: http

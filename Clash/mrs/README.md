@@ -18,11 +18,12 @@ Editable sources are in Clash/rule; supported binary exports are in Clash/mrs. M
 | steam.yaml | steam.mrs | Steam services | LocalFly |
 | steam_cn.yaml | steam_cn.mrs | Mainland Steam downloads | DIRECT |
 | telegram.yaml | YAML only | Telegram domains, regex and IPs | LocalFly |
-| tiktok.yaml | tiktok.mrs | Overseas TikTok domains | LocalFly |
+| tiktok.yaml | tiktok.mrs | Overseas TikTok domains | TikTok |
 | Applications.yaml | YAML only | Direct application process names | DIRECT |
 | apple.yaml | YAML only | Apple services outside earlier exceptions | LocalFly |
 | DomesticMedia.yaml | YAML only | Mainland media and application exceptions | DIRECT |
-| ForeignMedia.yaml | YAML only | Overseas media | LocalFly |
+| youtube.yaml | YAML only | YouTube domains and apps | YouTube |
+| ForeignMedia.yaml | YAML only | Overseas media (Netflix and Spotify, excluding YouTube) | LocalFly |
 | Technology.yaml | YAML only | Remaining technology services | LocalFly |
 
 OpenClash, FlClash and Ubuntu Mihomo profiles use supported MRS exports. Stash retains YAML providers for compatibility. Loon and QuanX use native text exports in their platform directories. See [rule provenance](../rule/SOURCES.md).

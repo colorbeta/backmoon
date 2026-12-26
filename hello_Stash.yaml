@@ -39,7 +39,7 @@ dns:
     "rule-set:ai,Google":
     - https://1.1.1.1/dns-query
     - https://8.8.8.8/dns-query
-    "rule-set:ForeignMedia,GitHub,Telegram,Steam,apple,tiktok,Technology":
+    "rule-set:YouTube,ForeignMedia,GitHub,Telegram,Steam,apple,tiktok,Technology":
     - https://1.1.1.1/dns-query
     - https://8.8.8.8/dns-query
   fake-ip-filter:
@@ -48,6 +48,8 @@ dns:
   - +.easytier.cn
   - +.easytier.top
   - +.et.net
+  - +.tailscale.com
+  - +.ts.net
   - fwa.lifesizecloud.com
   - +.argotunnel.com
   - +.cfargotunnel.com
@@ -80,15 +82,29 @@ proxy-providers:
 proxy-groups:
 - name: MicroSoft
   type: select
-  proxies: [DIRECT, LocalFly, ForeignFly, Auto_HK, Auto_TW, Auto_JP, Auto_SG, Auto_US]
+  proxies: [DIRECT, LocalFly, ForeignFly, Manual, Auto_HK, Auto_TW, Auto_JP, Auto_SG, Auto_US]
   ssid-policy:
     Symantec_5G1: DIRECT
     Symantec_5G2: DIRECT
     default: DIRECT
+- name: TikTok
+  type: select
+  proxies: [ForeignFly, LocalFly, Manual, Auto_HK, Auto_TW, Auto_JP, Auto_SG, Auto_US, DIRECT]
+  ssid-policy:
+    Symantec_5G1: DIRECT
+    Symantec_5G2: DIRECT
+    default: ForeignFly
+- name: YouTube
+  type: select
+  proxies: [LocalFly, ForeignFly, Manual, Auto_HK, Auto_TW, Auto_JP, Auto_SG, Auto_US, DIRECT]
+  ssid-policy:
+    Symantec_5G1: DIRECT
+    Symantec_5G2: DIRECT
+    default: LocalFly
 - name: LocalFly
   icon: https://raw.githubusercontent.com/colorbeta/backmoon/test/icon/LocalFly.png
   type: select
-  proxies: [LocalFly-AUTO, SelfFly, Auto_TW, Auto_HK, Auto_JP, Auto_SG, Auto_US, DIRECT]
+  proxies: [LocalFly-AUTO, Manual, SelfFly, Auto_TW, Auto_HK, Auto_JP, Auto_SG, Auto_US, DIRECT]
   ssid-policy:
     Symantec_5G1: DIRECT
     Symantec_5G2: DIRECT
@@ -96,11 +112,16 @@ proxy-groups:
 - name: ForeignFly
   icon: https://raw.githubusercontent.com/colorbeta/backmoon/test/icon/ForeignFly.png
   type: select
-  proxies: [ForeignFly-AUTO, SelfFly, Auto_SG, Auto_JP, Auto_US, DIRECT]
+  proxies: [ForeignFly-AUTO, Manual, SelfFly, Auto_SG, Auto_JP, Auto_US, DIRECT]
   ssid-policy:
     Symantec_5G1: DIRECT
     Symantec_5G2: DIRECT
     default: ForeignFly-AUTO
+- name: Manual
+  icon: https://raw.githubusercontent.com/colorbeta/backmoon/test/icon/Auto.png
+  type: select
+  use:
+  - Airport
 - name: LocalFly-AUTO
   icon: https://raw.githubusercontent.com/colorbeta/backmoon/test/icon/Auto.png
   type: url-test
@@ -208,6 +229,7 @@ rules:
 - RULE-SET,SteamCN,DIRECT
 - RULE-SET,DomesticMedia,DIRECT
 - RULE-SET,GitHub,LocalFly
+- RULE-SET,YouTube,YouTube
 - RULE-SET,ForeignMedia,LocalFly
 - RULE-SET,Google,ForeignFly
 - RULE-SET,ai,ForeignFly
@@ -215,7 +237,7 @@ rules:
 - RULE-SET,Telegram,LocalFly
 - RULE-SET,Steam,LocalFly
 - RULE-SET,apple,LocalFly
-- RULE-SET,tiktok,LocalFly
+- RULE-SET,tiktok,TikTok
 - RULE-SET,Domestic,DIRECT
 - RULE-SET,DomesticCN,DIRECT
 - RULE-SET,Technology,LocalFly
@@ -270,6 +292,12 @@ rule-providers:
     behavior: classical
     url: https://raw.githubusercontent.com/colorbeta/backmoon/test/Clash/rule/ai.yaml
     path: ./Clash/rule/ai.yaml
+    interval: 86400
+  YouTube:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/colorbeta/backmoon/test/Clash/rule/youtube.yaml
+    path: ./Clash/rule/youtube.yaml
     interval: 86400
   ForeignMedia:
     type: http
