@@ -6,7 +6,7 @@
   system/application-store update and SideStore/developer authentication hosts
   (`developerservices2.apple.com`, `gsa.apple.com`, `idmsa.apple.com`),
   domestic DoH endpoints (`alidns.com`, `doh.pub`, `dns.pub`), EasyTier public
-  domains (`easytier.cn`, `easytier.top`), `alphatip.top`, Epic Games
+  domains (`easytier.cn`, `easytier.top`), Epic Games
   download/CDN hosts (`epicgames.com`, `epicgamescdn.com`,
   `egdownload.fastly-edge.com`, `epicgames-download1.akamaized.net`,
   `epicgames.dev`, `eac-cdn.com`, `easyanticheat.net`), `ntp.ubuntu.com`,

@@ -106,9 +106,6 @@ DOMAIN,international-gfe.download.nvidia.com
 DOMAIN,us.download.nvidia.com
 DOMAIN,cn.download.nvidia.com
 DOMAIN,uk.download.nvidia.com
-DOMAIN,downloads.upd.kaspersky.com
-DOMAIN-SUFFIX,ksn.kaspersky-labs.com
-DOMAIN,crl.kaspersky.com
 DOMAIN,download.mozilla.org
 DOMAIN,download-installer.cdn.mozilla.net
 DOMAIN-SUFFIX,lencr.org

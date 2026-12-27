@@ -112,10 +112,7 @@ payload:
 - us.download.nvidia.com
 - cn.download.nvidia.com
 - uk.download.nvidia.com
-# Kaspersky updates/KSN, Firefox downloads, and CA OCSP/CRL checks (direct).
-- downloads.upd.kaspersky.com
-- +.ksn.kaspersky-labs.com
-- crl.kaspersky.com
+# Firefox downloads and CA OCSP/CRL checks (direct).
 - download.mozilla.org
 - download-installer.cdn.mozilla.net
 - +.lencr.org
