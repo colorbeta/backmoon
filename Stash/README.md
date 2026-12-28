@@ -21,7 +21,7 @@ This is an optional test version, not a device-verified release or part of the m
 4. Visit a JD page matching in.m.jd.com/product/graphext followed by a numeric HTML filename.
 5. Disable the override when not needed; avoid duplicate price-comparison overrides.
 
-Only in.m.jd.com:443 and apapia-sqk-weblogic.manmanbuy.com:443 are declared for MITM. Captured Manmanbuy request data can include device/session identifiers stored in Stash persistent storage. Price queries send filtered parameters and product information to the original Manmanbuy HTTPS APIs. This is not offline price lookup.
+Only `in.m.jd.com` and `apapia-sqk-weblogic.manmanbuy.com` are declared for MITM, with QUIC/UDP 443 fallback and `alt-svc` stripping applied only to those two hosts. Captured Manmanbuy request data can include device/session identifiers stored in Stash persistent storage. Price queries send filtered parameters and product information to the original Manmanbuy HTTPS APIs. This is not offline price lookup.
 
 The adaptation adds completion callbacks, removes full-credential notifications, handles form delimiters, escapes inserted HTML and preserves original pages on errors. Synthetic tests cover these flows. Native import, live APIs, TLS interception and JD display remain unverified. App updates, certificate pinning, anti-bot behavior or expired credentials can break it.
 
