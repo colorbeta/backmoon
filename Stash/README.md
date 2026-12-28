@@ -37,3 +37,8 @@ Keep the source and embedded payload synchronized. No upstream auto-update is co
 - [MITM](https://stash.wiki/en/http-engine/mitm)
 
 Device-loopback routing is configured in the Stash app settings, not through an unverified YAML key.
+
+## HTTPDNS Guard
+
+- [HTTPDNSGuard.stoverride](module/HTTPDNSGuard.stoverride): local copy of [your98k/Rule-Hub HTTPDNSGuard.stoverride](https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/HTTPDNSGuard.stoverride) (original author: `your98k`).
+- Pure network-layer HTTPDNS blocking with zero MitM and no scripts; includes 3 configurable arguments (`reject_mode`, `block_app_dns`, `block_cloud_ip`) to switch between `REJECT`, `REJECT-DROP`, or `DIRECT` if an app misbehaves.

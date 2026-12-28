@@ -53,6 +53,7 @@
 !/Stash/script/
 /Stash/module/*
 !/Stash/module/JD_Price.stoverride
+!/Stash/module/HTTPDNSGuard.stoverride
 /Stash/script/*
 !/Stash/script/JD_Price.js
 /icon/*
